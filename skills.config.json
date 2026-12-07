@@ -1,0 +1,30 @@
+{
+  "allowed_frontmatter_fields": [
+    "name",
+    "description",
+    "version",
+    "tags",
+    "required_zdr",
+    "license",
+    "compatibility",
+    "metadata"
+  ],
+  "required_frontmatter_fields": [
+    "name",
+    "description"
+  ],
+  "allowed_file_extensions": [".md", ".txt", ".json", ".yaml", ".yml"],
+  "script_dir_prefix": "scripts/",
+  "allowed_script_extensions": [".sh", ".py", ".js", ".mjs", ".ts", ".rb", ".ps1"],
+  "max_file_size_bytes": 200000,
+  "max_files_per_skill": 20,
+  "max_primary_body_bytes": 32000,
+  "name_pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+  "semver_pattern": "^\\d+\\.\\d+\\.\\d+$",
+  "targets": {
+    "agents": "~/.agents/skills",
+    "claude": "~/.claude/skills",
+    "codex": "~/.codex/skills",
+    "opencode": "~/.config/opencode/skills"
+  }
+}

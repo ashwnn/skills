@@ -1,0 +1,18 @@
+{
+  "name": "skills",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal central repository of Agent Skills (SKILL.md) synced to local AI coding clients.",
+  "packageManager": "bun@1.4.0",
+  "scripts": {
+    "validate": "bun scripts/validate-skills.mjs",
+    "sync": "bun scripts/sync-skills.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "js-yaml": "^4.1.0",
+    "vitest": "^2.1.4"
+  }
+}
