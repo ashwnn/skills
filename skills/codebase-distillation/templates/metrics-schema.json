@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "skill": "example-skill-slug",
+  "target": {
+    "name": "Example Language or Library",
+    "kind": "language",
+    "version_agnostic": true
+  },
+  "generated_at": "YYYY-MM-DD",
+  "methodology": {
+    "excluded_dirs": [
+      ".git",
+      "node_modules",
+      "vendor",
+      "dist",
+      "build",
+      "testdata",
+      "fixtures"
+    ],
+    "excluded_patterns": [
+      "generated files",
+      "snapshots"
+    ],
+    "sloc_definition": "Non-blank, non-comment source lines of code, separated into production and test files."
+  },
+  "corpus": {
+    "repositories": [
+      {
+        "name": "owner/repo",
+        "url": "https://github.com/owner/repo",
+        "commit": "abc1234",
+        "origin_year": 2015,
+        "role": "core-library-or-exemplar",
+        "files": {
+          "prod": 0,
+          "test": 0
+        },
+        "sloc": {
+          "prod": 0,
+          "test": 0,
+          "test_to_prod_ratio": 0.0
+        },
+        "metrics": {}
+      }
+    ],
+    "aggregate": {
+      "total_prod_files": 0,
+      "total_test_files": 0,
+      "total_prod_sloc": 0,
+      "total_test_sloc": 0,
+      "test_to_prod_sloc_ratio": 0.0,
+      "function_length_sloc": {
+        "count": 0,
+        "median": 0,
+        "p90": 0,
+        "p95": 0
+      },
+      "contract_size_members": {
+        "count": 0,
+        "median": 0,
+        "p90": 0
+      },
+      "public_doc_coverage_pct": 0.0,
+      "escape_hatches_per_kloc": {}
+    }
+  },
+  "thresholds": {
+    "test_to_prod_sloc_ratio": {
+      "target_min": 0.75,
+      "warn_below": 0.5,
+      "rationale": "Derived from corpus lower quartile."
+    },
+    "function_length_p90_sloc": {
+      "target_max": 35,
+      "warn_above": 50,
+      "rationale": "Derived from corpus p90 across production functions."
+    }
+  }
+}
