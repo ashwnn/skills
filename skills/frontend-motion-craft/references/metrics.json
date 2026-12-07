@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "name": "frontend-motion-craft-metrics",
+    "description": "Quantitative timing budgets, easing presets, spring parameters, spatial/scale bounds, gesture thresholds, and static-audit limits synthesized from benjitaylor/skills and emilkowalski/skills.",
+    "sources": [
+      "https://github.com/benjitaylor/skills",
+      "https://github.com/emilkowalski/skills"
+    ]
+  },
+  "frameBudgetsMs": {
+    "hz60": 16.67,
+    "hz120": 8.33
+  },
+  "frequencyGate": {
+    "highFrequency100PlusPerDay": {
+      "decision": "none",
+      "examples": [
+        "keyboard shortcuts",
+        "command palette open/close",
+        "daily tab switches",
+        "in-app route changes",
+        "arrow-key list navigation"
+      ]
+    },
+    "mediumFrequencyTensPerDay": {
+      "decision": "reduce_or_omit",
+      "maxDurationMs": 150,
+      "allowedProperties": ["opacity", "color", "background-color", "border-color"],
+      "examples": ["list row hover", "card hover", "frequent toggles"]
+    },
+    "occasional": {
+      "decision": "standard",
+      "examples": ["modals", "drawers", "sheets", "toasts", "dropdowns", "popovers", "tooltips"]
+    },
+    "rareOrFirstTime": {
+      "decision": "delight_permitted",
+      "examples": ["onboarding flows", "empty states", "completion states", "celebrations"]
+    }
+  },
+  "durationBudgetsMs": {
+    "pressFeedback": { "min": 100, "max": 160, "recommended": 160, "demoMin": 160, "demoMax": 180 },
+    "tooltipAndSmallPopover": { "min": 125, "max": 200, "recommended": 125, "subsequentOpenMs": 0 },
+    "dropdownSelectMenu": { "min": 150, "max": 250, "recommended": 200 },
+    "generalUiCeiling": { "max": 300, "hardCeiling": 500 },
+    "modalAndDialog": { "min": 200, "max": 350, "recommended": 250, "hardCeiling": 500 },
+    "floatingDrawer": { "min": 180, "max": 250, "recommended": 200 },
+    "edgeAttachedSheetDrawer": { "min": 300, "max": 500, "recommended": 500 },
+    "toastNotification": { "min": 250, "max": 400, "recommended": 400 },
+    "accordionCollapse": { "min": 150, "max": 250, "recommended": 200 },
+    "heightScaledSwap": { "min": 150, "max": 270, "formula": "clamp(150, deltaHeightPx / 0.5, 270)" },
+    "holdToConfirm": { "deliberatePressMs": 2000, "cancelReleaseMs": 200 },
+    "exitMultiplier": { "min": 0.7, "max": 0.85 },
+    "reducedMotionCrossfade": { "min": 120, "max": 200, "recommended": 150 },
+    "staggerStep": {
+      "productUiMin": 30,
+      "productUiMax": 80,
+      "productUiTotalMax": 300,
+      "demoMin": 40,
+      "demoMax": 80,
+      "bentoGridMin": 80,
+      "bentoGridMax": 120,
+      "marketingWaveMax": 150
+    },
+    "choreographedDemo": {
+      "travelMin": 500,
+      "travelMax": 1000,
+      "payoffHoldMs": 2000,
+      "maxStaticHoldMs": 3000,
+      "loopTotalMin": 10000,
+      "loopTotalMax": 16000
+    }
+  },
+  "easingPresets": {
+    "uiEaseOut": {
+      "css": "cubic-bezier(0.23, 1, 0.32, 1)",
+      "array": [0.23, 1, 0.32, 1],
+      "use": "UI entrances, exits, press feedback, popovers, dropdowns"
+    },
+    "uiEaseOutCrisp": {
+      "css": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "array": [0.22, 1, 0.36, 1],
+      "use": "UI controls, toggle knobs, soft landings, label rolls"
+    },
+    "uiEaseInOut": {
+      "css": "cubic-bezier(0.77, 0, 0.175, 1)",
+      "array": [0.77, 0, 0.175, 1],
+      "use": "On-screen movement, morphing, clip-path tab and scroll reveals"
+    },
+    "iosSheetDrawer": {
+      "css": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "array": [0.32, 0.72, 0, 1],
+      "use": "Edge-attached sheets, drawers, digit rolls, swipe throws"
+    },
+    "storyTravel": {
+      "css": "cubic-bezier(0.45, 0, 0.1, 1)",
+      "array": [0.45, 0, 0.1, 1],
+      "use": "Choreographed demo camera push-in and multi-beat travel"
+    },
+    "storyArrival": {
+      "css": "cubic-bezier(0.25, 0.8, 0.25, 1)",
+      "array": [0.25, 0.8, 0.25, 1],
+      "use": "Unhurried arrival from off-frame in product storytelling"
+    },
+    "storyThroughCut": {
+      "css": "cubic-bezier(0.8, 0, 0.1, 1)",
+      "array": [0.8, 0, 0.1, 1],
+      "use": "Outgoing half of a demo move ending in a hard cut"
+    },
+    "storySettleCut": {
+      "css": "cubic-bezier(0.05, 0.85, 0.3, 1)",
+      "array": [0.05, 0.85, 0.3, 1],
+      "use": "Incoming half after a cut, arriving at speed and settling"
+    }
+  },
+  "springs": {
+    "criticallyDampedUi": {
+      "motion": { "type": "spring", "duration": 0.4, "bounce": 0 },
+      "apple": { "dampingRatio": 1.0, "response": 0.4 },
+      "use": "Interruptible UI transitions without overshoot"
+    },
+    "momentumGesture": {
+      "motion": { "type": "spring", "duration": 0.5, "bounce": 0.2 },
+      "apple": { "dampingRatio": 0.8, "response": 0.3 },
+      "bounceRange": { "min": 0.1, "max": 0.3 },
+      "use": "Drag-to-dismiss, flicked sheets, momentum handoffs"
+    },
+    "decorativeTracking": {
+      "motion": { "type": "spring", "mass": 1, "stiffness": 100, "damping": 10 },
+      "use": "Playful or decorative pointer-tracking motion only"
+    },
+    "followHighlight60Hz": {
+      "stiffness": 0.25,
+      "dampingFormula": "2 * sqrt(k) * 0.95",
+      "settleEpsilonPx": 0.05,
+      "use": "Selection rings and drag drop-slot highlights"
+    }
+  },
+  "spatialAndScaleBounds": {
+    "pressScale": { "min": 0.95, "max": 0.98, "recommended": 0.97 },
+    "entranceScale": { "min": 0.9, "max": 0.98, "recommended": 0.95, "forbidden": 0 },
+    "carriedCardLiftScale": 1.03,
+    "crossfadeMaskBlurPx": { "recommended": 2, "softMax": 5, "hardMax": 20 },
+    "frameCoherence": { "maxSingleFrameJumpPx": 2, "maxNeighborDriftPx": 1 }
+  },
+  "gesturesAndTouch": {
+    "flickDismissVelocityPxPerMs": 0.11,
+    "flickDismissVelocityPxPerSec": 500,
+    "dragDismissDistanceRatio": 0.4,
+    "dragElastic": 0.2,
+    "rubberbandConstant": 0.55,
+    "scrollDecelerationNormal": 0.998,
+    "scrollDecelerationSnappy": 0.99,
+    "directionHysteresisPx": 10,
+    "minTouchTargetPx": 44
+  },
+  "auditThresholds": {
+    "uiDurationWarnMs": 300,
+    "uiDurationErrorMs": 500,
+    "willChangeWarnMaxTotal": 6,
+    "willChangeWarnMaxPerFile": 2,
+    "maxAnimatedBlurPx": 20,
+    "minEntranceScale": 0.8,
+    "requireReducedMotionWhenAnimated": true
+  }
+}

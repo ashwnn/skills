@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "frontend-design-taste",
+  "description": "Quantitative visual taste, optical craft, accessibility, and web interface ergonomics thresholds synthesized from TasteSkill (tasteskill.dev), Vercel Web Interface Guidelines, Emil Kowalski's design engineering skills, and Untitled UI token standards.",
+  "thresholds": {
+    "accessibilityAndTouch": {
+      "touchTargetMinPx": 44,
+      "pointerTargetMinPx": 24,
+      "touchInputFontSizeMinPx": 16,
+      "textContrastAaMinRatio": 4.5,
+      "largeTextContrastAaMinRatio": 3.0,
+      "uiComponentAndFocusContrastMinRatio": 3.0,
+      "focusRingMinThicknessPx": 2
+    },
+    "typographyAndMeasure": {
+      "bodyMeasureIdealCh": 65,
+      "bodyMeasureMinCh": 55,
+      "bodyMeasureMaxCh": 75,
+      "bodyLineHeightMin": 1.45,
+      "bodyLineHeightMax": 1.6,
+      "displayLineHeightMin": 1.05,
+      "displayLineHeightMax": 1.2,
+      "displayLetterSpacingEm": -0.02,
+      "microLabelLetterSpacingEm": 0.03,
+      "linkUnderlineOffsetPx": 3
+    },
+    "tasteAndLayoutDiscipline": {
+      "maxAdjacentIdenticalSectionBlueprints": 1,
+      "maxPrimaryAccentColorsPerView": 1,
+      "fluidMarginClamp": "clamp(1rem, 2.2vw, 2rem)",
+      "virtualizationThresholdItems": 50,
+      "relativeTimeToAbsoluteCutoffDays": 7,
+      "dialRange": [1, 10]
+    },
+    "motionAndTactileFeedback": {
+      "keyboardAndHighFrequencyActionMs": 0,
+      "uiTransitionMaxMs": 300,
+      "buttonPressMsMin": 100,
+      "buttonPressMsMax": 160,
+      "tooltipPopoverMsMin": 125,
+      "tooltipPopoverMsMax": 200,
+      "dropdownSelectMsMin": 150,
+      "dropdownSelectMsMax": 250,
+      "modalDrawerMsMin": 200,
+      "modalDrawerMsMax": 500,
+      "buttonActiveScaleMin": 0.95,
+      "buttonActiveScaleMax": 0.98,
+      "buttonActiveScaleDefault": 0.97,
+      "entryScaleMin": 0.9,
+      "entryScaleDefault": 0.95,
+      "transitionBlurMaxPx": 20,
+      "staggerDelayMsMin": 30,
+      "staggerDelayMsMax": 80,
+      "dragVelocityDismissThresholdPxPerMs": 0.11,
+      "springBounceDefault": 0,
+      "springBounceMomentumMax": 0.3
+    },
+    "surfacesAndTokens": {
+      "hairlineRingSpreadPx": 1,
+      "concentricRadiusRule": "outerRadius = innerRadius + padding",
+      "radiusScalePx": {
+        "none": 0,
+        "xs": 2,
+        "sm": 4,
+        "md": 6,
+        "lg": 8,
+        "xl": 12,
+        "2xl": 16,
+        "3xl": 24,
+        "full": 9999
+      },
+      "inlineStyleDeclsPerTagMax": 3,
+      "inlineStyleSitesPerKlocMax": 12
+    }
+  },
+  "auditRules": [
+    {
+      "id": "outline-none-no-replacement",
+      "severity": "error",
+      "category": "focus",
+      "title": "outline-none / outline: none without visible focus replacement",
+      "rationale": "Stripping browser focus outlines without a :focus-visible ring strands keyboard users."
+    },
+    {
+      "id": "clickable-non-semantic",
+      "severity": "error",
+      "category": "accessibility",
+      "title": "Clickable <div> or <span> instead of semantic <button> or <a>",
+      "rationale": "Non-semantic clickable wrappers break keyboard activation, screen reader roles, and middle-click navigation."
+    },
+    {
+      "id": "img-missing-alt",
+      "severity": "error",
+      "category": "accessibility",
+      "title": "<img> missing alt attribute",
+      "rationale": "Every image requires descriptive alt text or explicit alt=\"\" if purely decorative."
+    },
+    {
+      "id": "img-missing-dimensions",
+      "severity": "warn",
+      "category": "layout-stability",
+      "title": "<img> missing explicit width and height attributes",
+      "rationale": "Missing intrinsic dimensions prevents the browser from reserving aspect ratio before download, causing CLS."
+    },
+    {
+      "id": "paste-blocked",
+      "severity": "error",
+      "category": "forms",
+      "title": "Paste blocked via onPaste/preventDefault",
+      "rationale": "Blocking paste breaks password managers, OTP codes, and assistive workflows."
+    },
+    {
+      "id": "zoom-disabled",
+      "severity": "error",
+      "category": "accessibility",
+      "title": "Viewport meta disables user zoom (user-scalable=no or maximum-scale=1)",
+      "rationale": "Disabling pinch-zoom violates WCAG; prevent iOS auto-zoom by sizing touch inputs >= 16px instead."
+    },
+    {
+      "id": "target-blank-unsafe",
+      "severity": "error",
+      "category": "security-navigation",
+      "title": "target=\"_blank\" without rel=\"noopener\" or rel=\"noreferrer\"",
+      "rationale": "External new-tab links require rel=\"noopener noreferrer\" for opener isolation."
+    },
+    {
+      "id": "icon-button-missing-label",
+      "severity": "error",
+      "category": "accessibility",
+      "title": "Icon-only <button> missing aria-label or aria-labelledby",
+      "rationale": "Buttons containing only an icon/SVG announce no accessible label to assistive technology."
+    },
+    {
+      "id": "ascii-ellipsis-ui-copy",
+      "severity": "warn",
+      "category": "typography",
+      "title": "Three ASCII periods '...' in UI copy instead of typographic ellipsis '…'",
+      "rationale": "Real ellipsis glyph U+2026 preserves spacing, kerning, and screen-reader cadence in labels and placeholders."
+    },
+    {
+      "id": "missing-tabular-nums",
+      "severity": "warn",
+      "category": "optical-polish",
+      "title": "Numeric table/counter/price/timer component missing tabular-nums",
+      "rationale": "Proportional digits jitter horizontally during live updates and misalign decimal columns."
+    },
+    {
+      "id": "transition-all",
+      "severity": "warn",
+      "category": "motion-performance",
+      "title": "Unbounded transition: all / transition-all",
+      "rationale": "Animates unintended layout/paint properties; list explicit compositor properties (transform, opacity) instead."
+    },
+    {
+      "id": "viewport-100vh",
+      "severity": "warn",
+      "category": "mobile-layout",
+      "title": "Legacy 100vh / h-screen viewport sizing",
+      "rationale": "100vh overflows behind mobile browser chrome; use 100svh for heroes and 100dvh for app shells."
+    },
+    {
+      "id": "inline-style-clutter",
+      "severity": "warn",
+      "category": "craft-maintainability",
+      "title": "Excessive multi-property inline style clutter",
+      "rationale": "Static multi-property inline styles bypass design tokens, responsive queries, and hover/focus states."
+    },
+    {
+      "id": "ai-slop-pattern",
+      "severity": "info",
+      "category": "visual-taste",
+      "title": "Potential generic AI-slop tell (slate-950 + purple/indigo glow, scale(0) entry, or ease-in UI)",
+      "rationale": "Default dark-slate purple glows, scale(0) appearances, and sluggish ease-in curves degrade perceived craft."
+    }
+  ]
+}

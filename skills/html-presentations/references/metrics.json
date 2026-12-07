@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "1.0.0",
+  "domain": "html-presentations",
+  "description": "Quantitative stage geometry, slide density budgets, typography floors, contrast/token rules, motion budgets, presenter note targets, and static-audit thresholds for local HTML presentations.",
+  "stageAndViewport": {
+    "defaultWidthPx": 1920,
+    "defaultHeightPx": 1080,
+    "aspectRatio": "16:9",
+    "portraitSocialWidthPx": 1080,
+    "portraitSocialHeightPx": 1440,
+    "portraitSocialRatio": "3:4",
+    "safePaddingPx": {
+      "top": 72,
+      "right": 96,
+      "bottom": 72,
+      "left": 96
+    },
+    "scalingFormula": "min(window.innerWidth / designWidth, window.innerHeight / designHeight)",
+    "printPageSize": "1920px 1080px",
+    "viewportUnits": "100dvh"
+  },
+  "densityBudgets": {
+    "speakerLed": {
+      "idealWordsPerSlide": 25,
+      "maxWordsPerSlide": 45,
+      "maxBullets": 3,
+      "maxCards": 3,
+      "minBodyFontPxAt1080p": 24,
+      "minTitleFontPxAt1080p": 56
+    },
+    "readingFirst": {
+      "idealWordsPerSlide": 55,
+      "maxWordsPerSlide": 80,
+      "hardCeilingWordsPerSlide": 120,
+      "maxBullets": 6,
+      "maxCards": 6,
+      "minBodyFontPxAt1080p": 18,
+      "minTitleFontPxAt1080p": 44
+    },
+    "auditWordThresholds": {
+      "warnWordsPerSlide": 80,
+      "errorWordsPerSlide": 120,
+      "cjkCharsPerWordEquivalent": 2
+    },
+    "maxWordsPerBullet": 15,
+    "maxWordsPerCardTitle": 6,
+    "proseMeasureMaxCh": 65,
+    "maxConsecutiveSameLayout": 1
+  },
+  "typographyFloorAt1080p": {
+    "heroDisplayPx": { "min": 64, "max": 128 },
+    "slideTitlePx": { "min": 44, "max": 72 },
+    "subheadPx": { "min": 28, "max": 36 },
+    "bodyTextPx": { "min": 18, "recommended": 22, "speakerLed": 26 },
+    "captionAndChromePx": { "min": 12, "recommended": 14 },
+    "displayLetterSpacingEm": -0.02,
+    "displayLineHeight": { "min": 1.05, "max": 1.2 },
+    "bodyLineHeight": { "min": 1.4, "max": 1.6 }
+  },
+  "contrastAndColor": {
+    "bodyTextMinRatio": 4.5,
+    "largeTextAndUiMinRatio": 3.0,
+    "accentInkMinRatio": 4.5,
+    "maxPrimaryAccentsPerDeck": 1,
+    "neutralSurfaceSharePct": 85
+  },
+  "motionBudgets": {
+    "slideTransitionMs": { "min": 220, "max": 450, "recommended": 320 },
+    "fragmentRevealMs": { "min": 200, "max": 500, "recommended": 350 },
+    "staggerStepMs": { "min": 40, "max": 80, "totalCapMs": 320 },
+    "uiControlsMaxMs": 250,
+    "pressFeedbackMs": { "min": 100, "max": 160 },
+    "pressScale": 0.97,
+    "entryScaleMin": 0.9,
+    "maxAnimatedBlurPx": 20,
+    "reducedMotionCrossfadeMs": { "min": 120, "max": 200 },
+    "easingUiOut": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "easingSlideOut": "cubic-bezier(0.16, 1, 0.3, 1)"
+  },
+  "presenterAndEditing": {
+    "speakerNotesWordsRange": [120, 250],
+    "speakerNotesCjkCharsRange": [150, 300],
+    "minutesPerSlideTarget": [1.5, 3.0],
+    "inlineEditGraceTimeoutMs": 400
+  },
+  "auditRules": [
+    {
+      "id": "external-unpinned-asset",
+      "severity": "error",
+      "category": "self-containment",
+      "title": "External unpinned script or non-font stylesheet URL",
+      "rationale": "Unpinned remote scripts or stylesheets break offline file:// playback and mutate unpredictably over time."
+    },
+    {
+      "id": "external-remote-asset",
+      "severity": "warn",
+      "category": "self-containment",
+      "title": "External pinned remote script or non-font stylesheet",
+      "rationale": "Remote libraries require network access and fail during offline presentations unless inlined."
+    },
+    {
+      "id": "non-self-contained-asset",
+      "severity": "warn",
+      "category": "self-containment",
+      "title": "External local script or stylesheet file dependency",
+      "rationale": "Single-HTML decks should inline CSS and JS so a single .html file runs standalone via file://."
+    },
+    {
+      "id": "missing-local-asset",
+      "severity": "error",
+      "category": "self-containment",
+      "title": "Referenced local script or stylesheet missing on disk",
+      "rationale": "Broken relative asset paths leave slides unstyled or non-interactive."
+    },
+    {
+      "id": "external-font-stylesheet",
+      "severity": "info",
+      "category": "self-containment",
+      "title": "External webfont stylesheet link detected",
+      "rationale": "Ensure font-family stacks include local system fallbacks for offline playback."
+    },
+    {
+      "id": "no-slides-found",
+      "severity": "error",
+      "category": "structure",
+      "title": "No slide elements detected",
+      "rationale": "Presentation decks must mark slides with class=\"slide\" (or slot slides inside <deck-stage>)."
+    },
+    {
+      "id": "slide-word-density-warn",
+      "severity": "warn",
+      "category": "density",
+      "title": "Slide exceeds 80-word reading-first density budget",
+      "rationale": "Dense slides crowd 1920x1080 canvases and force body fonts below comfortable projection size."
+    },
+    {
+      "id": "slide-word-density-error",
+      "severity": "error",
+      "category": "density",
+      "title": "Slide exceeds 120-word hard density ceiling",
+      "rationale": "Wall-of-text slides cause visual overflow and unreadability; split across multiple slides."
+    },
+    {
+      "id": "missing-keyboard-nav",
+      "severity": "error",
+      "category": "navigation",
+      "title": "Missing keyboard navigation handler",
+      "rationale": "Decks must bind keydown navigation (ArrowLeft/ArrowRight, Space, PageUp/PageDown, Home/End)."
+    },
+    {
+      "id": "missing-print-styles",
+      "severity": "error",
+      "category": "export",
+      "title": "Missing @media print PDF export rules",
+      "rationale": "Without @media print pagination overrides, printing stacks slides onto one sheet or hides inactive slides."
+    },
+    {
+      "id": "missing-print-page-rule",
+      "severity": "warn",
+      "category": "export",
+      "title": "Missing @page landscape / 16:9 size rule",
+      "rationale": "Explicit @page { size: 1920px 1080px; margin: 0; } prevents portrait/letter cropping on Save as PDF."
+    },
+    {
+      "id": "missing-reduced-motion",
+      "severity": "error",
+      "category": "accessibility",
+      "title": "Animated deck missing @media (prefers-reduced-motion: reduce)",
+      "rationale": "Slide transitions and fragment animations must respect user reduced-motion preferences."
+    },
+    {
+      "id": "transition-all",
+      "severity": "warn",
+      "category": "motion-performance",
+      "title": "Unbounded transition: all or transition-all",
+      "rationale": "List explicit compositor properties (transform, opacity) rather than animating all properties."
+    },
+    {
+      "id": "layout-thrashing-animation",
+      "severity": "warn",
+      "category": "motion-performance",
+      "title": "Transition or @keyframes animates layout-triggering CSS properties",
+      "rationale": "Animating width, height, top, left, margin, or padding triggers layout reflow; use transform or clip-path."
+    },
+    {
+      "id": "outline-none-no-replacement",
+      "severity": "error",
+      "category": "accessibility",
+      "title": "outline: none / 0 without visible :focus-visible replacement",
+      "rationale": "Keyboard controls must retain a visible focus ring via :focus-visible."
+    },
+    {
+      "id": "img-missing-alt",
+      "severity": "error",
+      "category": "accessibility",
+      "title": "<img> element missing alt attribute",
+      "rationale": "Every image requires descriptive alt text or explicit alt=\"\" if purely decorative."
+    },
+    {
+      "id": "hardcoded-color",
+      "severity": "warn",
+      "category": "tokens",
+      "title": "Hardcoded color literal outside :root token definitions",
+      "rationale": "Bind colors to CSS custom properties in :root so themes swap cleanly and accent ink contrast holds."
+    },
+    {
+      "id": "viewport-zoom-disabled",
+      "severity": "error",
+      "category": "accessibility",
+      "title": "Viewport meta disables user pinch-zoom",
+      "rationale": "Avoid user-scalable=no or maximum-scale=1 in <meta name=\"viewport\">."
+    },
+    {
+      "id": "scale-zero-animation",
+      "severity": "warn",
+      "category": "motion-performance",
+      "title": "Animation starts or collapses to scale(0)",
+      "rationale": "Start entrances at >= scale(0.90) + opacity: 0 instead of scale(0)."
+    },
+    {
+      "id": "display-none-slide-hiding",
+      "severity": "warn",
+      "category": "stage-geometry",
+      "title": "Slides hidden with display: none instead of visibility/opacity",
+      "rationale": "Using display: none risks CSS display override collisions with flex/grid layout rules."
+    }
+  ]
+}

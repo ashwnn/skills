@@ -1,0 +1,212 @@
+{
+  "schemaVersion": "1.0.0",
+  "corpus": {
+    "description": "Empirical static measurements across non-demo, non-story React/TSX component source files in untitleduico/react (core base + application + featured-icon components) and shadcn-ui/ui (v4 registry inline-Tailwind new-york-v4/ui plus multi-primitive bases/radix, bases/base, and bases/aria).",
+    "repositories": [
+      {
+        "name": "untitleduico/react",
+        "scope": "components/base, components/application, components/foundations/featured-icon (excluding *.demo.tsx, *.story.tsx, *.stories.tsx, and 99 pure brand/payment/social SVG icon files)",
+        "primitiveStrategy": "React Aria Components (Aria* prefix) + Tailwind CSS v4 @theme + sortCx/cx",
+        "cssTokenCount": 379
+      },
+      {
+        "name": "shadcn-ui/ui",
+        "scope": "apps/v4/registry/new-york-v4/ui (primary inline-Tailwind copy-owned corpus) plus parallel multi-primitive registries bases/{radix,base,aria}/ui (excluding _registry.ts)",
+        "primitiveStrategy": "Radix UI (asChild / Slot.Root), Base UI (render prop), and React Aria Components + cva + cn + data-slot",
+        "cssTokenCount": 93
+      }
+    ],
+    "primaryInlineTailwindCombined": {
+      "description": "untitledui-react core UI (103 .tsx, 4 .ts) + shadcn/ui new-york-v4/ui (61 .tsx)",
+      "totalFiles": 168,
+      "tsxFiles": 164,
+      "tsSupportFiles": 4,
+      "totalLinesSum": 22398,
+      "totalSlocSum": 20179,
+      "exportedComponentsSum": 578,
+      "linesPerTsxFile": {
+        "min": 7,
+        "median": 105.5,
+        "p75": 177,
+        "p90": 274.2,
+        "p95": 373.7,
+        "max": 727,
+        "mean": 136.6,
+        "le200Pct": 80.5,
+        "le350Pct": 93.3,
+        "gt400Count": 6
+      },
+      "slocPerTsxFile": {
+        "min": 6,
+        "median": 92.5,
+        "p75": 159,
+        "p90": 254.3,
+        "p95": 335.3,
+        "max": 672,
+        "mean": 123.0,
+        "le200Pct": 84.1,
+        "le350Pct": 96.3,
+        "gt400Count": 5
+      },
+      "componentsPerFile": {
+        "min": 0,
+        "median": 2,
+        "p75": 5,
+        "p90": 9,
+        "p95": 10,
+        "max": 23,
+        "mean": 3.5,
+        "compoundFilesPct": 53.7
+      },
+      "patterns": {
+        "headlessOrSpecializedPct": 67.1,
+        "cnOrCxMergePct": 85.4,
+        "cvaCallPct": 9.1,
+        "variantObjectPct": 20.1,
+        "dataSlotPct": 35.4,
+        "reactAriaSlotPct": 7.9,
+        "ariaAttrFilesPct": 63.4,
+        "srOnlyFilesPct": 6.1,
+        "namedOnlyExportsPct": 100.0,
+        "forwardRefCount": 0,
+        "propSpreadingPct": 76.2
+      }
+    },
+    "allFiveSetsCombined": {
+      "description": "untitledui-react core UI + new-york-v4/ui + bases/{radix,base,aria}/ui",
+      "totalFiles": 356,
+      "tsxFiles": 352,
+      "totalLinesSum": 47677,
+      "totalSlocSum": 43406,
+      "exportedComponentsSum": 1661,
+      "linesPerTsxFile": {
+        "min": 7,
+        "median": 99.5,
+        "p75": 185.5,
+        "p90": 280.8,
+        "p95": 345.4,
+        "max": 730,
+        "mean": 135.4,
+        "le200Pct": 77.8,
+        "le350Pct": 94.9,
+        "gt400Count": 10
+      },
+      "slocPerTsxFile": {
+        "min": 5,
+        "median": 89,
+        "p75": 170.3,
+        "p90": 261.5,
+        "p95": 317.0,
+        "max": 680,
+        "mean": 123.3,
+        "le200Pct": 81.3,
+        "le350Pct": 97.2,
+        "gt400Count": 8
+      },
+      "componentsPerFile": {
+        "median": 3,
+        "p75": 7,
+        "p90": 10,
+        "p95": 15,
+        "max": 23,
+        "mean": 4.7,
+        "compoundFilesPct": 68.5
+      },
+      "patterns": {
+        "headlessOrSpecializedPct": 68.5,
+        "cnOrCxMergePct": 90.3,
+        "cvaCallPct": 18.5,
+        "dataSlotPct": 67.9,
+        "ariaAttrFilesPct": 52.3,
+        "srOnlyFilesPct": 11.4,
+        "namedOnlyExportsPct": 100.0,
+        "forwardRefCount": 0,
+        "propSpreadingPct": 88.4
+      }
+    },
+    "bySet": {
+      "untitledui_core": {
+        "totalFiles": 107,
+        "tsxFiles": 103,
+        "tsSupportFiles": 4,
+        "totalLinesSum": 15043,
+        "totalSlocSum": 13474,
+        "exportedComponentsSum": 236,
+        "linesPerTsxFile": { "median": 113, "p75": 183.5, "p90": 318.6, "p95": 393.5, "max": 598, "le200Pct": 78.6, "le350Pct": 91.3 },
+        "slocPerTsxFile": { "median": 99, "p75": 165, "p90": 277, "p95": 339.9, "max": 591, "le200Pct": 83.5, "le350Pct": 95.1 },
+        "componentsPerFile": { "median": 1, "p75": 2, "p90": 6, "p95": 7.9, "max": 12, "mean": 2.3, "compoundFilesPct": 37.9 },
+        "primitives": { "reactAriaPct": 59.2, "radixPct": 0, "baseUiPct": 0, "anyHeadlessOrSpecializedPct": 65.0 },
+        "styling": { "cxCallPct": 80.6, "sortCxPct": 11.7, "variantObjectPct": 32.0, "cvaCallPct": 0, "nonBrandHexFilesCount": 1, "rawPaletteTwColorPct": 1.0 },
+        "accessibility": { "ariaAttrFilesPct": 77.7, "totalAriaAttrs": 231, "ariaLabelFilesPct": 29.1, "srOnlyFilesPct": 1.0, "dataSlotFilesPct": 0, "dataStateFilesPct": 17.5, "focusVisibleOfInteractivePct": 78.3, "disabledHandlingPct": 35.9, "rawClickableFakeButtonCount": 0 },
+        "composition": { "useClientPct": 96.1, "forwardRefCount": 0, "componentPropsOrRefPropPct": 30.1, "propSpreadingPct": 63.1, "asChildPct": 5.8, "renderPropPct": 48.5, "reactAriaSlotPct": 12.6, "namedOnlyExportsPct": 100.0 }
+      },
+      "shadcn_new_york_v4": {
+        "totalFiles": 61,
+        "tsxFiles": 61,
+        "totalLinesSum": 7355,
+        "totalSlocSum": 6705,
+        "exportedComponentsSum": 342,
+        "linesPerTsxFile": { "median": 89, "p75": 168, "p90": 249, "p95": 276, "max": 727, "le200Pct": 83.6, "le350Pct": 96.7 },
+        "slocPerTsxFile": { "median": 79, "p75": 155, "p90": 228, "p95": 257, "max": 672, "le200Pct": 85.2, "le350Pct": 98.4 },
+        "componentsPerFile": { "median": 4, "p75": 8, "p90": 10, "p95": 15, "max": 23, "mean": 5.6, "compoundFilesPct": 80.3 },
+        "primitives": { "reactAriaPct": 0, "radixPct": 60.7, "baseUiPct": 1.6, "anyHeadlessOrSpecializedPct": 75.4 },
+        "styling": { "cnCallPct": 93.4, "cvaCallPct": 24.6, "nonBrandHexFilesCount": 0, "rawPaletteTwColorPct": 0 },
+        "accessibility": { "ariaAttrFilesPct": 39.3, "totalAriaAttrs": 68, "ariaInvalidFilesPct": 21.3, "srOnlyFilesPct": 14.8, "dataSlotFilesPct": 95.1, "totalDataSlots": 382, "dataStateFilesPct": 39.3, "focusVisibleOfInteractivePct": 90.9, "disabledHandlingPct": 36.1, "rawClickableFakeButtonCount": 0 },
+        "composition": { "useClientPct": 67.2, "forwardRefCount": 0, "componentPropsPct": 96.7, "propSpreadingPct": 98.4, "asChildPct": 23.0, "namedOnlyExportsPct": 100.0 }
+      },
+      "shadcn_bases_radix": {
+        "totalFiles": 63,
+        "tsxFiles": 63,
+        "totalLinesSum": 8202,
+        "totalSlocSum": 7518,
+        "exportedComponentsSum": 367,
+        "linesPerTsxFile": { "median": 93, "p90": 276.4, "p95": 322.9, "max": 709 },
+        "componentsPerFile": { "median": 4, "p90": 11.6, "max": 23, "compoundFilesPct": 81.0 },
+        "primitives": { "radixPct": 57.1, "anyHeadlessOrSpecializedPct": 71.4 },
+        "styling": { "cnCallPct": 93.7, "cvaCallPct": 25.4, "cnSemanticClassPct": 92.1, "nonBrandHexFilesCount": 0, "rawPaletteTwColorPct": 0 },
+        "accessibility": { "ariaAttrFilesPct": 25.4, "srOnlyFilesPct": 15.9, "dataSlotFilesPct": 96.8, "totalDataSlots": 403, "dataStateFilesPct": 49.2 },
+        "composition": { "asChildPct": 25.4, "forwardRefCount": 0, "propSpreadingPct": 98.4, "namedOnlyExportsPct": 100.0 }
+      },
+      "shadcn_bases_baseui": {
+        "totalFiles": 64,
+        "tsxFiles": 64,
+        "totalLinesSum": 8599,
+        "totalSlocSum": 7896,
+        "exportedComponentsSum": 383,
+        "linesPerTsxFile": { "median": 92.5, "p90": 281.1, "p95": 318.3, "max": 730 },
+        "componentsPerFile": { "median": 5, "p90": 12, "max": 23, "compoundFilesPct": 82.8 },
+        "primitives": { "baseUiPct": 59.4, "anyHeadlessOrSpecializedPct": 70.3 },
+        "styling": { "cnCallPct": 95.3, "cvaCallPct": 25.0, "cnSemanticClassPct": 92.2, "nonBrandHexFilesCount": 0, "rawPaletteTwColorPct": 0 },
+        "accessibility": { "ariaAttrFilesPct": 29.7, "srOnlyFilesPct": 15.6, "dataSlotFilesPct": 95.3, "totalDataSlots": 404, "dataStateFilesPct": 43.8 },
+        "composition": { "renderPropPct": 18.8, "asChildPct": 0, "forwardRefCount": 0, "propSpreadingPct": 98.4, "namedOnlyExportsPct": 100.0 }
+      },
+      "shadcn_bases_aria": {
+        "totalFiles": 61,
+        "tsxFiles": 61,
+        "totalLinesSum": 8478,
+        "totalSlocSum": 7813,
+        "exportedComponentsSum": 333,
+        "linesPerTsxFile": { "median": 95, "p90": 268, "p95": 336, "max": 714 },
+        "componentsPerFile": { "median": 4, "p90": 10, "max": 23, "compoundFilesPct": 80.3 },
+        "primitives": { "reactAriaPct": 57.4, "anyHeadlessOrSpecializedPct": 67.2 },
+        "styling": { "cnCallPct": 95.1, "cvaCallPct": 29.5, "cnSemanticClassPct": 91.8, "nonBrandHexFilesCount": 0, "rawPaletteTwColorPct": 0 },
+        "accessibility": { "ariaAttrFilesPct": 73.8, "srOnlyFilesPct": 16.4, "dataSlotFilesPct": 96.7, "totalDataSlots": 368, "dataStateFilesPct": 47.5 },
+        "composition": { "reactAriaSlotPct": 14.8, "renderPropPct": 23.0, "asChildPct": 0, "forwardRefCount": 0, "propSpreadingPct": 100.0, "namedOnlyExportsPct": 100.0 }
+      }
+    }
+  },
+  "targets": {
+    "fileLinesMedianMax": 140,
+    "fileLinesP90Max": 320,
+    "monolithicFileMaxLines": 400,
+    "monolithicFilesMaxPct": 5.0,
+    "hardcodedHexFilesMaxPct": 2.0,
+    "hardcodedColorFnFilesMaxPct": 2.0,
+    "rawPaletteColorFilesMaxPct": 5.0,
+    "rawClickableDivSpanMax": 0,
+    "interactiveFocusVisibleMinPct": 75.0,
+    "iconButtonAccessibleNameMinPct": 90.0,
+    "namedExportShareMinPct": 95.0,
+    "classMergeUtilityMinPct": 75.0
+  }
+}
