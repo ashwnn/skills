@@ -1,0 +1,197 @@
+{
+  "schemaVersion": "1.0.0",
+  "corpus": {
+    "description": "Empirical measurements across four foundational, pre-AI Rust codebases analyzed via token-aware static parsing separating production code from test, UI-test, benchmark, example, and fuzz code.",
+    "repositories": [
+      "ripgrep",
+      "tokio",
+      "serde",
+      "hyper"
+    ],
+    "combined": {
+      "totalRsFiles": 1229,
+      "prodSloc": 109469,
+      "testSloc": 95496,
+      "testToProdSlocRatio": 0.87,
+      "testFnCount": 2866,
+      "functions": {
+        "count": 9047,
+        "spanLines": {
+          "median": 5,
+          "p75": 10,
+          "p90": 21,
+          "p95": 35
+        },
+        "codeLines": {
+          "median": 4,
+          "p90": 17,
+          "p95": 27
+        }
+      },
+      "traits": {
+        "count": 106,
+        "methodsMedian": 1,
+        "methodsMean": 3.44,
+        "methodsP90": 7,
+        "methodsP95": 12,
+        "zeroMethodTraits": 9,
+        "singleMethodTraits": 47,
+        "zeroOrOneMethodSharePct": 52.8
+      },
+      "pubApiDiscipline": {
+        "publicItems": 2917,
+        "documentedPublicItems": 2687,
+        "docCoveragePct": 92.1,
+        "exportedPublicItems": 2731,
+        "exportedDocumentedItems": 2623,
+        "exportedDocCoveragePct": 96.0,
+        "restrictedPubItems": 2915,
+        "restrictedShareOfAllPubPct": 50.0
+      },
+      "unsafeDiscipline": {
+        "blocksProd": 742,
+        "unsafeBlocksPerProdKloc": 6.78,
+        "safetyLabelCoveragePct": 43.0,
+        "anyCommentCoveragePct": 46.2,
+        "blocksCoreRust": 716,
+        "coreSafetyLabelCoveragePct": 43.9,
+        "coreAnyCommentCoveragePct": 46.9
+      },
+      "panicAndCloneDensity": {
+        "prodPerKloc": {
+          "unwrap": 2.06,
+          "expect": 1.41,
+          "unwrapOrExpect": 3.46,
+          "panic": 1.0,
+          "clone": 4.12
+        },
+        "testPerKloc": {
+          "unwrapOrExpect": 56.38
+        }
+      },
+      "pubFnParamBorrowing": {
+        "borrowedStr": 43,
+        "ownedString": 1,
+        "borrowedSlice": 90,
+        "ownedVec": 7,
+        "borrowedPath": 1,
+        "ownedPathBuf": 0,
+        "genericAsRefOrInto": 61,
+        "cow": 1
+      }
+    },
+    "byRepository": {
+      "ripgrep": {
+        "totalRsFiles": 105,
+        "cargoTomlCount": 11,
+        "prodSloc": 24268,
+        "testSloc": 17399,
+        "testToProdSlocRatio": 0.72,
+        "testFnCount": 124,
+        "cfgTestModules": 41,
+        "fnCount": 2224,
+        "fnSpanLines": { "median": 4, "mean": 9.7, "p75": 10, "p90": 22, "p95": 36, "p99": 73, "max": 224 },
+        "fnCodeLines": { "median": 3, "p90": 19, "p95": 31 },
+        "traitCount": 7,
+        "traitMethods": { "median": 5, "mean": 7.57, "p90": 25, "p95": 25, "max": 25 },
+        "pubItems": 534,
+        "pubDocCoveragePct": 99.4,
+        "exportedPubDocCoveragePct": 99.4,
+        "restrictedShareOfAllPubPct": 45.8,
+        "unsafeBlocksProd": 4,
+        "unsafeBlocksPerProdKloc": 0.16,
+        "safetyLabelCoveragePct": 100.0,
+        "prodPerKloc": { "unwrap": 2.93, "expect": 0.45, "unwrapOrExpect": 3.38, "panic": 0.12, "clone": 5.32 },
+        "testUnwrapOrExpectPerKloc": 64.08
+      },
+      "tokio": {
+        "totalRsFiles": 816,
+        "cargoTomlCount": 13,
+        "prodSloc": 53858,
+        "testSloc": 51222,
+        "testToProdSlocRatio": 0.95,
+        "testFnCount": 2181,
+        "cfgTestModules": 64,
+        "fnCount": 4827,
+        "fnSpanLines": { "median": 5, "mean": 9.1, "p75": 9, "p90": 20, "p95": 30, "p99": 62, "max": 224 },
+        "fnCodeLines": { "median": 4, "p90": 15, "p95": 22 },
+        "traitCount": 52,
+        "traitMethods": { "median": 1, "mean": 2.42, "p90": 5, "p95": 7, "max": 23 },
+        "pubItems": 1932,
+        "pubDocCoveragePct": 97.1,
+        "exportedPubDocCoveragePct": 97.1,
+        "restrictedShareOfAllPubPct": 51.1,
+        "unsafeBlocksProd": 701,
+        "unsafeBlocksPerProdKloc": 13.02,
+        "safetyLabelCoveragePct": 42.2,
+        "anyCommentCoveragePct": 45.4,
+        "prodPerKloc": { "unwrap": 2.56, "expect": 1.6, "unwrapOrExpect": 4.16, "panic": 1.8, "clone": 4.03 },
+        "testUnwrapOrExpectPerKloc": 59.35
+      },
+      "serde": {
+        "totalRsFiles": 208,
+        "cargoTomlCount": 7,
+        "prodSloc": 18968,
+        "testSloc": 14246,
+        "testToProdSlocRatio": 0.75,
+        "testFnCount": 414,
+        "cfgTestModules": 0,
+        "fnCount": 1162,
+        "fnSpanLines": { "median": 6, "mean": 13.2, "p75": 12, "p90": 25, "p95": 43, "p99": 123, "max": 309 },
+        "fnCodeLines": { "median": 4, "p90": 20, "p95": 35 },
+        "traitCount": 23,
+        "traitMethods": { "median": 2, "mean": 6.13, "p90": 29, "p95": 33, "max": 35 },
+        "pubItems": 237,
+        "pubDocCoveragePct": 41.4,
+        "exportedPubDocCoveragePct": 74.6,
+        "restrictedShareOfAllPubPct": 10.6,
+        "unsafeBlocksProd": 2,
+        "unsafeBlocksPerProdKloc": 0.11,
+        "safetyLabelCoveragePct": 50.0,
+        "prodPerKloc": { "unwrap": 0.84, "expect": 0.21, "unwrapOrExpect": 1.05, "panic": 0.16, "clone": 3.74 },
+        "testUnwrapOrExpectPerKloc": 3.65
+      },
+      "hyper": {
+        "totalRsFiles": 100,
+        "cargoTomlCount": 1,
+        "prodSloc": 12375,
+        "testSloc": 12629,
+        "testToProdSlocRatio": 1.02,
+        "testFnCount": 147,
+        "cfgTestModules": 22,
+        "fnCount": 834,
+        "fnSpanLines": { "median": 5, "mean": 11.8, "p75": 11, "p90": 25, "p95": 41, "p99": 99, "max": 340 },
+        "fnCodeLines": { "median": 5, "p90": 20, "p95": 33 },
+        "traitCount": 24,
+        "traitMethods": { "median": 1, "mean": 1.88, "p90": 5, "p95": 5, "max": 10 },
+        "pubItems": 214,
+        "pubDocCoveragePct": 85.0,
+        "exportedPubDocCoveragePct": 83.9,
+        "restrictedShareOfAllPubPct": 66.0,
+        "unsafeBlocksProd": 35,
+        "unsafeBlocksCoreRust": 18,
+        "unsafeBlocksPerProdKloc": 2.83,
+        "safetyLabelCoveragePct": 51.4,
+        "coreSafetyLabelCoveragePct": 100.0,
+        "prodPerKloc": { "unwrap": 0.0, "expect": 4.28, "unwrapOrExpect": 4.28, "panic": 0.57, "clone": 2.75 },
+        "testUnwrapOrExpectPerKloc": 93.2
+      }
+    }
+  },
+  "recommendedTargets": {
+    "fnSpanMedianMax": 12,
+    "fnSpanP90Max": 30,
+    "fnSpanP95Max": 50,
+    "traitMethodsMedianMax": 3,
+    "traitMethodsP90Max": 10,
+    "pubDocCoverageMinPct": 90,
+    "restrictedPubShareMinPct": 30,
+    "prodUnwrapPerKlocMax": 3.0,
+    "prodUnwrapOrExpectPerKlocMax": 5.0,
+    "prodPanicPerKlocMax": 2.0,
+    "prodClonePerKlocMax": 8.0,
+    "unsafeSafetyCoverageMinPct": 100,
+    "unsafeBlocksPerKlocWarnAbove": 5.0,
+    "testToProdSlocRatioMin": 0.6
+  }
+}

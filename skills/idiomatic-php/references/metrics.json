@@ -1,0 +1,1572 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-07T01:24:02.745Z",
+  "methodology": {
+    "scope": "Non-generated, non-fixture .php files across 4 pre-AI exemplary PHP OSS repositories (PHPUnit, PHPStan, Symfony, Laravel).",
+    "exclusions": [
+      ".git/, vendor/, node_modules/, tmp/, cache/",
+      "Test fixture and analysis test-data directories (*/_files/*, */Fixtures/*, */tests/**/data/*, */nsrt/*, */notAutoloaded/*, */tests/bench/*, e2e/*)",
+      "Generated CLDR/Unicode/parser artifacts (*/Resources/data/*, RegexParser.php, @generated / do not edit headers)",
+      "View templates and static config/stub files (*.blade.php, *.html.php, */Resources/views/*, */Resources/config/*, config/, config-stubs/, stubs/, build/, tools/)"
+    ],
+    "notes": [
+      "SLOC counts non-blank, non-comment code lines inside <?php / <?= blocks.",
+      "Method body SLOC measures code lines strictly inside { ... } braces for named class/trait/enum methods and top-level functions (excluding inline closures and arrow functions).",
+      "Catch-all classification resolves Throwable and Exception against file namespace and use-imports: unqualified Exception inside a namespace without `use Exception;` resolves to the domain namespace Exception rather than global \\Exception.",
+      "Public contract completeness measures the percentage of public class/trait/enum methods that either declare full native PHP parameter and return types (when return-type eligible) OR carry a PHPDoc block.",
+      "PHPUnit also maintains 2,148 .phpt end-to-end test scripts alongside its 897 .php test files (Symfony maintains 90 .phpt)."
+    ],
+    "repositories": [
+      {
+        "name": "phpunit",
+        "originYear": 2004,
+        "domain": "Testing framework, assertions, test runner, event/value model",
+        "commitSha": "8e319f58c68c1783d657b590a65a28b1aed64791",
+        "commitDate": "2026-12-04T13:37:55+01:00"
+      },
+      {
+        "name": "phpstan-src",
+        "originYear": 2016,
+        "domain": "Static analyzer, type lattice, AST/PHPDoc inference engine",
+        "commitSha": "ecc7ac67a05acb4c95ae4f7913efea824aeb21aa",
+        "commitDate": "2026-12-06T18:07:16+01:00"
+      },
+      {
+        "name": "symfony",
+        "originYear": 2010,
+        "domain": "Decoupled HTTP/DI/Console/Routing components and PSR contracts",
+        "commitSha": "d505e4013f026244209cf0ebdd0cf0bbfa5e615d",
+        "commitDate": "2026-12-06T20:56:41+01:00"
+      },
+      {
+        "name": "laravel-framework",
+        "originYear": 2011,
+        "domain": "Full-stack framework, container, pipelines, collections, ORM",
+        "commitSha": "3d734d9102aa3794a3f4dd429e60fcfdca23712a",
+        "commitDate": "2026-12-05T20:55:11-06:00"
+      }
+    ]
+  },
+  "corpusAggregate": {
+    "meta": {
+      "name": "CORPUS_AGGREGATE",
+      "originYear": null,
+      "domain": "Combined 4-repo pre-AI PHP corpus"
+    },
+    "inventory": {
+      "totalPhpFiles": 31498,
+      "phptFiles": 2238,
+      "production": {
+        "files": 10319,
+        "lines": 1327735,
+        "sloc": 797982
+      },
+      "test": {
+        "files": 6368,
+        "testCaseFiles": 5854,
+        "testHelperFiles": 514,
+        "strictTypesFiles": 1788,
+        "lines": 1335659,
+        "sloc": 1041207
+      },
+      "fixture": {
+        "files": 11407
+      },
+      "generated": {
+        "files": 1736
+      },
+      "other": {
+        "files": 1668
+      }
+    },
+    "testRatios": {
+      "testToSourceFileRatio": 0.62,
+      "testToSourceSlocRatio": 1.3
+    },
+    "strictness": {
+      "strictTypesFiles": 3678,
+      "strictTypesPct": 35.6,
+      "totalParams": 74075,
+      "typedParams": 59703,
+      "typedParamsPct": 80.6,
+      "returnEligibleMethods": 53479,
+      "typedReturns": 41648,
+      "typedReturnsPct": 77.9,
+      "totalProperties": 20477,
+      "typedProperties": 17552,
+      "typedPropertiesPct": 85.7,
+      "readonlyProperties": 2008,
+      "readonlyPropertiesPct": 9.8,
+      "promotedProperties": 8236
+    },
+    "types": {
+      "total": 10239,
+      "documentedTypes": 7531,
+      "typeDocPct": 73.6,
+      "classes": 8743,
+      "concreteClasses": 8477,
+      "finalConcreteClasses": 4775,
+      "finalConcretePct": 56.3,
+      "abstractClasses": 266,
+      "readonlyClasses": 874,
+      "readonlyClassPct": 10,
+      "interfaces": 1061,
+      "traits": 372,
+      "enums": 63,
+      "backedEnums": 44,
+      "slocDist": {
+        "count": 10239,
+        "min": 3,
+        "median": 28,
+        "p75": 67,
+        "p90": 158,
+        "p95": 262,
+        "max": 5518,
+        "mean": 69.6
+      }
+    },
+    "interfaces": {
+      "count": 1061,
+      "marker0": 128,
+      "small1To3": 746,
+      "medium4To7": 106,
+      "large8Plus": 81,
+      "pctLe3": 82.4,
+      "memberCountDist": {
+        "count": 1061,
+        "min": 0,
+        "median": 1,
+        "p75": 3,
+        "p90": 6,
+        "p95": 10,
+        "max": 157,
+        "mean": 2.9
+      },
+      "largest": [
+        {
+          "name": "Type",
+          "methods": 157,
+          "file": "src/Type/Type.php",
+          "line": 55
+        },
+        {
+          "name": "Enumerable",
+          "methods": 150,
+          "file": "src/Illuminate/Collections/Enumerable.php",
+          "line": 21
+        },
+        {
+          "name": "Emitter",
+          "methods": 98,
+          "file": "src/Event/Emitter/Emitter.php",
+          "line": 29
+        },
+        {
+          "name": "Scope",
+          "methods": 49,
+          "file": "src/Analyser/Scope.php",
+          "line": 49
+        },
+        {
+          "name": "Application",
+          "methods": 32,
+          "file": "src/Illuminate/Contracts/Foundation/Application.php",
+          "line": 7
+        }
+      ]
+    },
+    "methods": {
+      "totalImplemented": 58833,
+      "topLevelFunctions": 47,
+      "classMethods": 58786,
+      "staticClassMethods": 5284,
+      "staticMethodSharePct": 9,
+      "bodySlocDist": {
+        "count": 58833,
+        "min": 0,
+        "median": 2,
+        "p75": 8,
+        "p90": 19,
+        "p95": 31,
+        "max": 1292,
+        "mean": 7.8
+      },
+      "totalLinesDist": {
+        "count": 58833,
+        "min": 3,
+        "median": 6,
+        "p75": 13,
+        "p90": 27,
+        "p95": 42,
+        "max": 1601,
+        "mean": 12.9
+      },
+      "le15SlocPct": 87.4,
+      "le20SlocPct": 91,
+      "gt50SlocPct": 2.2,
+      "longest": [
+        {
+          "name": "Merger::merge",
+          "bodySloc": 1292,
+          "totalLines": 1601,
+          "file": "src/TextUI/Configuration/Merger.php",
+          "line": 60
+        },
+        {
+          "name": "Builder::fromParameters",
+          "bodySloc": 1109,
+          "totalLines": 1532,
+          "file": "src/TextUI/Configuration/Cli/Builder.php",
+          "line": 311
+        },
+        {
+          "name": "HtmlDumper::getDumpHeader",
+          "bodySloc": 626,
+          "totalLines": 700,
+          "file": "src/Symfony/Component/VarDumper/Dumper/HtmlDumper.php",
+          "line": 196
+        },
+        {
+          "name": "AssignHandler::applyWrite",
+          "bodySloc": 596,
+          "totalLines": 714,
+          "file": "src/Analyser/ExprHandler/AssignHandler.php",
+          "line": 1201
+        },
+        {
+          "name": "ArgumentsHandler::processArgs",
+          "bodySloc": 595,
+          "totalLines": 777,
+          "file": "src/Analyser/ArgumentsHandler.php",
+          "line": 140
+        }
+      ]
+    },
+    "architecture": {
+      "psr4CohesiveFiles": 10221,
+      "psr4CohesivePct": 99.1,
+      "multiTypeFiles": 12,
+      "zeroTypeFiles": 95,
+      "classesWithConstructor": 5258,
+      "classesWithTypedDiDeps": 3327,
+      "diConstructorPct": 63.3,
+      "classesUsingTraits": 649,
+      "classesUsingTraitsPct": 7.4,
+      "traitUsesTotal": 1365,
+      "traitUsesPerKloc": 1.71
+    },
+    "defensiveAndErrors": {
+      "totalCatches": 2288,
+      "catchAllGlobalCount": 602,
+      "catchAllPct": 26.3,
+      "catchAllPerKloc": 0.75,
+      "catchSpecificCount": 1686,
+      "catchSpecificPct": 73.7,
+      "multiCatchCount": 136,
+      "nonCapturingCatchCount": 854,
+      "totalThrows": 9514,
+      "throwsPerKloc": 11.92,
+      "errorSuppressionAtCount": 553,
+      "errorSuppressionPerKloc": 0.69,
+      "evalCount": 10,
+      "extractCount": 5,
+      "globalKeywordCount": 1,
+      "superglobalAccessCount": 493,
+      "superglobalsPerKloc": 0.62,
+      "compactCount": 14,
+      "backtickCount": 0,
+      "sampleErrorSuppression": [
+        "src/Framework/Constraint/Exception/ExceptionMessageMatchesRegularExpression.php:59",
+        "src/Framework/Constraint/String/RegularExpression.php:67",
+        "src/Framework/Constraint/String/StringMatchesFormatDescription.php:71",
+        "src/Framework/Constraint/String/StringMatchesFormatDescription.php:172",
+        "src/Framework/Constraint/String/StringMatchesFormatDescription.php:276",
+        "src/Framework/PropertyBased/Generators.php:310",
+        "src/Framework/PropertyBased/Type/SourceFileParser.php:63",
+        "src/Framework/TestBuilder.php:711"
+      ],
+      "sampleGlobal": [
+        "src/Symfony/Bridge/PhpUnit/bin/simple-phpunit.php:21"
+      ],
+      "sampleEval": [
+        "src/Framework/MockObject/Generator/DoubledClass.php:51",
+        "src/Framework/MockObject/Generator/Generator.php:817",
+        "src/Runner/Phpt/TestCase.php:899",
+        "src/Symfony/Bridge/PhpUnit/ClassExistsMock.php:88",
+        "src/Symfony/Bridge/PhpUnit/ClockMock.php:157",
+        "src/Symfony/Bridge/PhpUnit/DnsMock.php:180",
+        "src/Symfony/Component/DependencyInjection/ContainerBuilder.php:1203",
+        "src/Symfony/Component/DependencyInjection/LazyProxy/Instantiator/LazyServiceInstantiator.php:41"
+      ],
+      "sampleExtract": [
+        "src/Symfony/Component/ErrorHandler/ErrorRenderer/HtmlErrorRenderer.php:595",
+        "src/Illuminate/Console/View/Components/Component.php:63",
+        "src/Illuminate/Database/Connectors/PostgresConnector.php:64",
+        "src/Illuminate/Filesystem/Filesystem.php:125",
+        "src/Illuminate/Filesystem/Filesystem.php:150"
+      ],
+      "sampleCatchAll": [
+        "src/Event/Dispatcher/DirectDispatcher.php:87 catch(Throwable)",
+        "src/Event/Dispatcher/DirectDispatcher.php:106 catch(Throwable)",
+        "src/Event/Facade.php:232 catch(Throwable)",
+        "src/Framework/Constraint/Cardinality/Count.php:92 catch(\\Exception)",
+        "src/Framework/MockObject/Runtime/InvocationHandler.php:250 catch(Exception)",
+        "src/Framework/MockObject/Runtime/ReturnValueGenerator.php:194 catch(Throwable)",
+        "src/Framework/MockObject/Runtime/ReturnValueGenerator.php:219 catch(Throwable)",
+        "src/Framework/MockObject/Runtime/ReturnValueGenerator.php:245 catch(Throwable)"
+      ]
+    },
+    "documentation": {
+      "publicMethodsTotal": 45242,
+      "publicMethodsDocumented": 21518,
+      "publicMethodDocPct": 47.6,
+      "publicMethodsFullNativeTyped": 35251,
+      "publicMethodFullNativeTypedPct": 77.9,
+      "publicMethodsContractComplete": 44031,
+      "publicMethodContractCompletePct": 97.3,
+      "interfaceMethodsTotal": 3093,
+      "interfaceMethodsDocumented": 2385,
+      "interfaceMethodDocPct": 77.1,
+      "exceptionTypesCount": 729,
+      "testStrictTypesPct": 28.1,
+      "docblocks": {
+        "totalDocblocks": 47707,
+        "withParam": 16168,
+        "withReturn": 19546,
+        "withThrows": 3383,
+        "withTemplate": 727,
+        "withGenericRelation": 702,
+        "withPhpstanOrPsalmTag": 797,
+        "withImmutable": 438,
+        "withInternal": 2706,
+        "withDeprecated": 165,
+        "withRichShape": 10339
+      },
+      "genericsDocblocksPerKloc": 1.79,
+      "phpstanPsalmTagsPerKloc": 1
+    }
+  },
+  "repositories": [
+    {
+      "meta": {
+        "name": "phpunit",
+        "originYear": 2004,
+        "domain": "Testing framework, assertions, test runner, event/value model"
+      },
+      "inventory": {
+        "totalPhpFiles": 4340,
+        "phptFiles": 2148,
+        "production": {
+          "files": 1472,
+          "lines": 165867,
+          "sloc": 89404
+        },
+        "test": {
+          "files": 897,
+          "testCaseFiles": 861,
+          "testHelperFiles": 36,
+          "strictTypesFiles": 897,
+          "lines": 134997,
+          "sloc": 102506
+        },
+        "fixture": {
+          "files": 1958
+        },
+        "generated": {
+          "files": 0
+        },
+        "other": {
+          "files": 13
+        }
+      },
+      "testRatios": {
+        "testToSourceFileRatio": 0.61,
+        "testToSourceSlocRatio": 1.15
+      },
+      "strictness": {
+        "strictTypesFiles": 1472,
+        "strictTypesPct": 100,
+        "totalParams": 7107,
+        "typedParams": 7105,
+        "typedParamsPct": 100,
+        "returnEligibleMethods": 6325,
+        "typedReturns": 6324,
+        "typedReturnsPct": 100,
+        "totalProperties": 2768,
+        "typedProperties": 2749,
+        "typedPropertiesPct": 99.3,
+        "readonlyProperties": 269,
+        "readonlyPropertiesPct": 9.7,
+        "promotedProperties": 0
+      },
+      "types": {
+        "total": 1471,
+        "documentedTypes": 1471,
+        "typeDocPct": 100,
+        "classes": 1294,
+        "concreteClasses": 1248,
+        "finalConcreteClasses": 1244,
+        "finalConcretePct": 99.7,
+        "abstractClasses": 46,
+        "readonlyClasses": 874,
+        "readonlyClassPct": 67.5,
+        "interfaces": 154,
+        "traits": 7,
+        "enums": 16,
+        "backedEnums": 7,
+        "slocDist": {
+          "count": 1471,
+          "min": 3,
+          "median": 17,
+          "p75": 39,
+          "p90": 94,
+          "p95": 186,
+          "max": 2036,
+          "mean": 53.1
+        }
+      },
+      "interfaces": {
+        "count": 154,
+        "marker0": 14,
+        "small1To3": 134,
+        "medium4To7": 2,
+        "large8Plus": 4,
+        "pctLe3": 96.1,
+        "memberCountDist": {
+          "count": 154,
+          "min": 0,
+          "median": 1,
+          "p75": 1,
+          "p90": 2,
+          "p95": 3,
+          "max": 98,
+          "mean": 2
+        },
+        "largest": [
+          {
+            "name": "Emitter",
+            "methods": 98,
+            "file": "src/Event/Emitter/Emitter.php",
+            "line": 29
+          },
+          {
+            "name": "InvocationStubber",
+            "methods": 12,
+            "file": "src/Framework/MockObject/Runtime/Interface/InvocationStubber.php",
+            "line": 20
+          },
+          {
+            "name": "TestRunHistory",
+            "methods": 12,
+            "file": "src/Runner/TestRunHistory/TestRunHistory.php",
+            "line": 19
+          },
+          {
+            "name": "Facade",
+            "methods": 9,
+            "file": "src/Runner/Extension/Facade.php",
+            "line": 20
+          },
+          {
+            "name": "InvocationMocker",
+            "methods": 7,
+            "file": "src/Framework/MockObject/Runtime/Interface/InvocationMocker.php",
+            "line": 15
+          }
+        ]
+      },
+      "methods": {
+        "totalImplemented": 7077,
+        "topLevelFunctions": 0,
+        "classMethods": 7077,
+        "staticClassMethods": 906,
+        "staticMethodSharePct": 12.8,
+        "bodySlocDist": {
+          "count": 7077,
+          "min": 0,
+          "median": 1,
+          "p75": 7,
+          "p90": 15,
+          "p95": 25,
+          "max": 1292,
+          "mean": 6.8
+        },
+        "totalLinesDist": {
+          "count": 7077,
+          "min": 3,
+          "median": 4,
+          "p75": 11,
+          "p90": 23,
+          "p95": 37,
+          "max": 1601,
+          "mean": 11.8
+        },
+        "le15SlocPct": 90.2,
+        "le20SlocPct": 93.5,
+        "gt50SlocPct": 1.4,
+        "longest": [
+          {
+            "name": "Merger::merge",
+            "bodySloc": 1292,
+            "totalLines": 1601,
+            "file": "src/TextUI/Configuration/Merger.php",
+            "line": 60
+          },
+          {
+            "name": "Builder::fromParameters",
+            "bodySloc": 1109,
+            "totalLines": 1532,
+            "file": "src/TextUI/Configuration/Cli/Builder.php",
+            "line": 311
+          },
+          {
+            "name": "AttributeParser::forMethod",
+            "bodySloc": 435,
+            "totalLines": 666,
+            "file": "src/Metadata/Parser/AttributeParser.php",
+            "line": 593
+          },
+          {
+            "name": "AttributeParser::forClass",
+            "bodySloc": 266,
+            "totalLines": 422,
+            "file": "src/Metadata/Parser/AttributeParser.php",
+            "line": 166
+          },
+          {
+            "name": "DataProvider::dataProvidedByMethods",
+            "bodySloc": 241,
+            "totalLines": 292,
+            "file": "src/Metadata/Api/DataProvider.php",
+            "line": 116
+          }
+        ]
+      },
+      "architecture": {
+        "psr4CohesiveFiles": 1471,
+        "psr4CohesivePct": 99.9,
+        "multiTypeFiles": 0,
+        "zeroTypeFiles": 1,
+        "classesWithConstructor": 749,
+        "classesWithTypedDiDeps": 418,
+        "diConstructorPct": 55.8,
+        "classesUsingTraits": 4,
+        "classesUsingTraitsPct": 0.3,
+        "traitUsesTotal": 4,
+        "traitUsesPerKloc": 0.04
+      },
+      "defensiveAndErrors": {
+        "totalCatches": 206,
+        "catchAllGlobalCount": 71,
+        "catchAllPct": 34.5,
+        "catchAllPerKloc": 0.79,
+        "catchSpecificCount": 135,
+        "catchSpecificPct": 65.5,
+        "multiCatchCount": 13,
+        "nonCapturingCatchCount": 43,
+        "totalThrows": 717,
+        "throwsPerKloc": 8.02,
+        "errorSuppressionAtCount": 51,
+        "errorSuppressionPerKloc": 0.57,
+        "evalCount": 3,
+        "extractCount": 0,
+        "globalKeywordCount": 0,
+        "superglobalAccessCount": 37,
+        "superglobalsPerKloc": 0.41,
+        "compactCount": 0,
+        "backtickCount": 0,
+        "sampleErrorSuppression": [
+          "src/Framework/Constraint/Exception/ExceptionMessageMatchesRegularExpression.php:59",
+          "src/Framework/Constraint/String/RegularExpression.php:67",
+          "src/Framework/Constraint/String/StringMatchesFormatDescription.php:71",
+          "src/Framework/Constraint/String/StringMatchesFormatDescription.php:172",
+          "src/Framework/Constraint/String/StringMatchesFormatDescription.php:276",
+          "src/Framework/PropertyBased/Generators.php:310",
+          "src/Framework/PropertyBased/Type/SourceFileParser.php:63",
+          "src/Framework/TestBuilder.php:711"
+        ],
+        "sampleGlobal": [],
+        "sampleEval": [
+          "src/Framework/MockObject/Generator/DoubledClass.php:51",
+          "src/Framework/MockObject/Generator/Generator.php:817",
+          "src/Runner/Phpt/TestCase.php:899"
+        ],
+        "sampleExtract": [],
+        "sampleCatchAll": [
+          "src/Event/Dispatcher/DirectDispatcher.php:87 catch(Throwable)",
+          "src/Event/Dispatcher/DirectDispatcher.php:106 catch(Throwable)",
+          "src/Event/Facade.php:232 catch(Throwable)",
+          "src/Framework/Constraint/Cardinality/Count.php:92 catch(\\Exception)",
+          "src/Framework/MockObject/Runtime/InvocationHandler.php:250 catch(Exception)",
+          "src/Framework/MockObject/Runtime/ReturnValueGenerator.php:194 catch(Throwable)",
+          "src/Framework/MockObject/Runtime/ReturnValueGenerator.php:219 catch(Throwable)",
+          "src/Framework/MockObject/Runtime/ReturnValueGenerator.php:245 catch(Throwable)"
+        ]
+      },
+      "documentation": {
+        "publicMethodsTotal": 5469,
+        "publicMethodsDocumented": 3220,
+        "publicMethodDocPct": 58.9,
+        "publicMethodsFullNativeTyped": 5469,
+        "publicMethodFullNativeTypedPct": 100,
+        "publicMethodsContractComplete": 5469,
+        "publicMethodContractCompletePct": 100,
+        "interfaceMethodsTotal": 304,
+        "interfaceMethodsDocumented": 114,
+        "interfaceMethodDocPct": 37.5,
+        "exceptionTypesCount": 168,
+        "testStrictTypesPct": 100,
+        "docblocks": {
+          "totalDocblocks": 7467,
+          "withParam": 1512,
+          "withReturn": 1529,
+          "withThrows": 1276,
+          "withTemplate": 127,
+          "withGenericRelation": 6,
+          "withPhpstanOrPsalmTag": 527,
+          "withImmutable": 435,
+          "withInternal": 1271,
+          "withDeprecated": 5,
+          "withRichShape": 3693
+        },
+        "genericsDocblocksPerKloc": 1.49,
+        "phpstanPsalmTagsPerKloc": 5.89
+      }
+    },
+    {
+      "meta": {
+        "name": "phpstan-src",
+        "originYear": 2016,
+        "domain": "Static analyzer, type lattice, AST/PHPDoc inference engine"
+      },
+      "inventory": {
+        "totalPhpFiles": 10665,
+        "phptFiles": 0,
+        "production": {
+          "files": 2204,
+          "lines": 323057,
+          "sloc": 237820
+        },
+        "test": {
+          "files": 882,
+          "testCaseFiles": 792,
+          "testHelperFiles": 90,
+          "strictTypesFiles": 882,
+          "lines": 150544,
+          "sloc": 130622
+        },
+        "fixture": {
+          "files": 6282
+        },
+        "generated": {
+          "files": 1
+        },
+        "other": {
+          "files": 1296
+        }
+      },
+      "testRatios": {
+        "testToSourceFileRatio": 0.4,
+        "testToSourceSlocRatio": 0.55
+      },
+      "strictness": {
+        "strictTypesFiles": 2204,
+        "strictTypesPct": 100,
+        "totalParams": 17506,
+        "typedParams": 17389,
+        "typedParamsPct": 99.3,
+        "returnEligibleMethods": 14197,
+        "typedReturns": 14050,
+        "typedReturnsPct": 99,
+        "totalProperties": 5794,
+        "typedProperties": 5767,
+        "typedPropertiesPct": 99.5,
+        "readonlyProperties": 133,
+        "readonlyPropertiesPct": 2.3,
+        "promotedProperties": 3558
+      },
+      "types": {
+        "total": 2200,
+        "documentedTypes": 1438,
+        "typeDocPct": 65.4,
+        "classes": 2023,
+        "concreteClasses": 2014,
+        "finalConcreteClasses": 1951,
+        "finalConcretePct": 96.9,
+        "abstractClasses": 9,
+        "readonlyClasses": 0,
+        "readonlyClassPct": 0,
+        "interfaces": 145,
+        "traits": 32,
+        "enums": 0,
+        "backedEnums": 0,
+        "slocDist": {
+          "count": 2200,
+          "min": 3,
+          "median": 38,
+          "p75": 85,
+          "p90": 197,
+          "p95": 328,
+          "max": 5518,
+          "mean": 94.2
+        }
+      },
+      "interfaces": {
+        "count": 145,
+        "marker0": 2,
+        "small1To3": 113,
+        "medium4To7": 12,
+        "large8Plus": 18,
+        "pctLe3": 79.3,
+        "memberCountDist": {
+          "count": 145,
+          "min": 0,
+          "median": 2,
+          "p75": 3,
+          "p90": 9,
+          "p95": 11,
+          "max": 157,
+          "mean": 4.3
+        },
+        "largest": [
+          {
+            "name": "Type",
+            "methods": 157,
+            "file": "src/Type/Type.php",
+            "line": 55
+          },
+          {
+            "name": "Scope",
+            "methods": 49,
+            "file": "src/Analyser/Scope.php",
+            "line": 49
+          },
+          {
+            "name": "FunctionReflection",
+            "methods": 21,
+            "file": "src/Reflection/FunctionReflection.php",
+            "line": 26
+          },
+          {
+            "name": "ExtendedMethodReflection",
+            "methods": 17,
+            "file": "src/Reflection/ExtendedMethodReflection.php",
+            "line": 33
+          },
+          {
+            "name": "ExtendedPropertyReflection",
+            "methods": 15,
+            "file": "src/Reflection/ExtendedPropertyReflection.php",
+            "line": 31
+          }
+        ]
+      },
+      "methods": {
+        "totalImplemented": 15430,
+        "topLevelFunctions": 9,
+        "classMethods": 15421,
+        "staticClassMethods": 1165,
+        "staticMethodSharePct": 7.6,
+        "bodySlocDist": {
+          "count": 15430,
+          "min": 0,
+          "median": 1,
+          "p75": 8,
+          "p90": 24,
+          "p95": 41,
+          "max": 596,
+          "mean": 9.2
+        },
+        "totalLinesDist": {
+          "count": 15430,
+          "min": 3,
+          "median": 4,
+          "p75": 13,
+          "p90": 32,
+          "p95": 53,
+          "max": 781,
+          "mean": 14.4
+        },
+        "le15SlocPct": 84.6,
+        "le20SlocPct": 88.3,
+        "gt50SlocPct": 3.7,
+        "longest": [
+          {
+            "name": "AssignHandler::applyWrite",
+            "bodySloc": 596,
+            "totalLines": 714,
+            "file": "src/Analyser/ExprHandler/AssignHandler.php",
+            "line": 1201
+          },
+          {
+            "name": "ArgumentsHandler::processArgs",
+            "bodySloc": 595,
+            "totalLines": 777,
+            "file": "src/Analyser/ArgumentsHandler.php",
+            "line": 140
+          },
+          {
+            "name": "ResultCacheManager::restore",
+            "bodySloc": 586,
+            "totalLines": 781,
+            "file": "src/Analyser/ResultCache/ResultCacheManager.php",
+            "line": 338
+          },
+          {
+            "name": "FunctionCallParametersCheck::check",
+            "bodySloc": 577,
+            "totalLines": 674,
+            "file": "src/Rules/FunctionCallParametersCheck.php",
+            "line": 103
+          },
+          {
+            "name": "BinaryOpHandler::processExpr",
+            "bodySloc": 494,
+            "totalLines": 633,
+            "file": "src/Analyser/ExprHandler/BinaryOpHandler.php",
+            "line": 97
+          }
+        ]
+      },
+      "architecture": {
+        "psr4CohesiveFiles": 2200,
+        "psr4CohesivePct": 99.8,
+        "multiTypeFiles": 0,
+        "zeroTypeFiles": 4,
+        "classesWithConstructor": 1231,
+        "classesWithTypedDiDeps": 966,
+        "diConstructorPct": 78.5,
+        "classesUsingTraits": 82,
+        "classesUsingTraitsPct": 4.1,
+        "traitUsesTotal": 369,
+        "traitUsesPerKloc": 1.55
+      },
+      "defensiveAndErrors": {
+        "totalCatches": 210,
+        "catchAllGlobalCount": 37,
+        "catchAllPct": 17.6,
+        "catchAllPerKloc": 0.16,
+        "catchSpecificCount": 173,
+        "catchSpecificPct": 82.4,
+        "multiCatchCount": 23,
+        "nonCapturingCatchCount": 123,
+        "totalThrows": 868,
+        "throwsPerKloc": 3.65,
+        "errorSuppressionAtCount": 134,
+        "errorSuppressionPerKloc": 0.56,
+        "evalCount": 0,
+        "extractCount": 0,
+        "globalKeywordCount": 0,
+        "superglobalAccessCount": 23,
+        "superglobalsPerKloc": 0.1,
+        "compactCount": 0,
+        "backtickCount": 0,
+        "sampleErrorSuppression": [
+          "src/Analyser/Ignore/IgnoredErrorHelper.php:167",
+          "src/Analyser/ResultCache/CachedExportedNodes.php:119",
+          "src/Analyser/ResultCache/CollectedDataSpool.php:97",
+          "src/Analyser/ResultCache/CollectedDataSpool.php:109",
+          "src/Analyser/ResultCache/CollectedDataSpool.php:114",
+          "src/Analyser/ResultCache/CollectedDataSpool.php:140",
+          "src/Analyser/ResultCache/CollectedDataSpool.php:297",
+          "src/Analyser/ResultCache/CollectedDataSpool.php:312"
+        ],
+        "sampleGlobal": [],
+        "sampleEval": [],
+        "sampleExtract": [],
+        "sampleCatchAll": [
+          "src/Analyser/Analyser.php:113 catch(Throwable)",
+          "src/Analyser/AnalyserResultFinalizer.php:177 catch(Throwable)",
+          "src/Analyser/ResultCache/ResultCacheManager.php:383 catch(Throwable)",
+          "src/Analyser/ResultCache/ResultCacheManager.php:421 catch(Throwable)",
+          "src/Analyser/ResultCache/ResultCacheManager.php:442 catch(Throwable)",
+          "src/Analyser/ResultCache/ResultCacheManager.php:739 catch(Throwable)",
+          "src/Analyser/ResultCache/ResultCacheManager.php:2772 catch(Throwable)",
+          "src/Analyser/ResultCache/ResultCacheManager.php:2807 catch(Throwable)"
+        ]
+      },
+      "documentation": {
+        "publicMethodsTotal": 13166,
+        "publicMethodsDocumented": 2767,
+        "publicMethodDocPct": 21,
+        "publicMethodsFullNativeTyped": 12994,
+        "publicMethodFullNativeTypedPct": 98.7,
+        "publicMethodsContractComplete": 13103,
+        "publicMethodContractCompletePct": 99.5,
+        "interfaceMethodsTotal": 618,
+        "interfaceMethodsDocumented": 294,
+        "interfaceMethodDocPct": 47.6,
+        "exceptionTypesCount": 53,
+        "testStrictTypesPct": 100,
+        "docblocks": {
+          "totalDocblocks": 7367,
+          "withParam": 1778,
+          "withReturn": 2084,
+          "withThrows": 67,
+          "withTemplate": 82,
+          "withGenericRelation": 513,
+          "withPhpstanOrPsalmTag": 128,
+          "withImmutable": 2,
+          "withInternal": 373,
+          "withDeprecated": 23,
+          "withRichShape": 3057
+        },
+        "genericsDocblocksPerKloc": 2.5,
+        "phpstanPsalmTagsPerKloc": 0.54
+      }
+    },
+    {
+      "meta": {
+        "name": "symfony",
+        "originYear": 2010,
+        "domain": "Decoupled HTTP/DI/Console/Routing components and PSR contracts"
+      },
+      "inventory": {
+        "totalPhpFiles": 13290,
+        "phptFiles": 90,
+        "production": {
+          "files": 4964,
+          "lines": 559054,
+          "sloc": 340464
+        },
+        "test": {
+          "files": 3546,
+          "testCaseFiles": 3166,
+          "testHelperFiles": 380,
+          "strictTypesFiles": 0,
+          "lines": 754649,
+          "sloc": 577515
+        },
+        "fixture": {
+          "files": 2899
+        },
+        "generated": {
+          "files": 1735
+        },
+        "other": {
+          "files": 146
+        }
+      },
+      "testRatios": {
+        "testToSourceFileRatio": 0.71,
+        "testToSourceSlocRatio": 1.7
+      },
+      "strictness": {
+        "strictTypesFiles": 0,
+        "strictTypesPct": 0,
+        "totalParams": 32554,
+        "typedParams": 29568,
+        "typedParamsPct": 90.8,
+        "returnEligibleMethods": 20161,
+        "typedReturns": 19947,
+        "typedReturnsPct": 98.9,
+        "totalProperties": 8706,
+        "typedProperties": 8579,
+        "typedPropertiesPct": 98.5,
+        "readonlyProperties": 1581,
+        "readonlyPropertiesPct": 18.2,
+        "promotedProperties": 4273
+      },
+      "types": {
+        "total": 4904,
+        "documentedTypes": 4440,
+        "typeDocPct": 90.5,
+        "classes": 4137,
+        "concreteClasses": 3967,
+        "finalConcreteClasses": 1577,
+        "finalConcretePct": 39.8,
+        "abstractClasses": 170,
+        "readonlyClasses": 0,
+        "readonlyClassPct": 0,
+        "interfaces": 585,
+        "traits": 141,
+        "enums": 41,
+        "backedEnums": 31,
+        "slocDist": {
+          "count": 4904,
+          "min": 3,
+          "median": 27,
+          "p75": 66,
+          "p90": 149,
+          "p95": 234,
+          "max": 3794,
+          "mean": 62.9
+        }
+      },
+      "interfaces": {
+        "count": 585,
+        "marker0": 85,
+        "small1To3": 403,
+        "medium4To7": 65,
+        "large8Plus": 32,
+        "pctLe3": 83.4,
+        "memberCountDist": {
+          "count": 585,
+          "min": 0,
+          "median": 1,
+          "p75": 2,
+          "p90": 5,
+          "p95": 8,
+          "max": 30,
+          "mean": 2.3
+        },
+        "largest": [
+          {
+            "name": "FormConfigInterface",
+            "methods": 30,
+            "file": "src/Symfony/Component/Form/FormConfigInterface.php",
+            "line": 22
+          },
+          {
+            "name": "FormInterface",
+            "methods": 30,
+            "file": "src/Symfony/Component/Form/FormInterface.php",
+            "line": 24
+          },
+          {
+            "name": "FormConfigBuilderInterface",
+            "methods": 28,
+            "file": "src/Symfony/Component/Form/FormConfigBuilderInterface.php",
+            "line": 20
+          },
+          {
+            "name": "ExecutionContextInterface",
+            "methods": 21,
+            "file": "src/Symfony/Component/Validator/Context/ExecutionContextInterface.php",
+            "line": 62
+          },
+          {
+            "name": "SessionInterface",
+            "methods": 19,
+            "file": "src/Symfony/Component/HttpFoundation/Session/SessionInterface.php",
+            "line": 21
+          }
+        ]
+      },
+      "methods": {
+        "totalImplemented": 22798,
+        "topLevelFunctions": 38,
+        "classMethods": 22760,
+        "staticClassMethods": 2097,
+        "staticMethodSharePct": 9.2,
+        "bodySlocDist": {
+          "count": 22798,
+          "min": 0,
+          "median": 3,
+          "p75": 10,
+          "p90": 22,
+          "p95": 34,
+          "max": 626,
+          "mean": 8.8
+        },
+        "totalLinesDist": {
+          "count": 22798,
+          "min": 3,
+          "median": 7,
+          "p75": 15,
+          "p90": 32,
+          "p95": 47,
+          "max": 700,
+          "mean": 14.2
+        },
+        "le15SlocPct": 84.6,
+        "le20SlocPct": 88.8,
+        "gt50SlocPct": 2.5,
+        "longest": [
+          {
+            "name": "HtmlDumper::getDumpHeader",
+            "bodySloc": 626,
+            "totalLines": 700,
+            "file": "src/Symfony/Component/VarDumper/Dumper/HtmlDumper.php",
+            "line": 196
+          },
+          {
+            "name": "MessengerBundle::loadExtension",
+            "bodySloc": 423,
+            "totalLines": 531,
+            "file": "src/Symfony/Component/Messenger/MessengerBundle.php",
+            "line": 369
+          },
+          {
+            "name": "RedisTrait::createConnection",
+            "bodySloc": 381,
+            "totalLines": 447,
+            "file": "src/Symfony/Component/Cache/Traits/RedisTrait.php",
+            "line": 94
+          },
+          {
+            "name": "Parser::doParse",
+            "bodySloc": 372,
+            "totalLines": 484,
+            "file": "src/Symfony/Component/Yaml/Parser.php",
+            "line": 144
+          },
+          {
+            "name": "WorkflowBundle::configure",
+            "bodySloc": 363,
+            "totalLines": 391,
+            "file": "src/Symfony/Component/Workflow/WorkflowBundle.php",
+            "line": 68
+          }
+        ]
+      },
+      "architecture": {
+        "psr4CohesiveFiles": 4886,
+        "psr4CohesivePct": 98.4,
+        "multiTypeFiles": 12,
+        "zeroTypeFiles": 75,
+        "classesWithConstructor": 2565,
+        "classesWithTypedDiDeps": 1621,
+        "diConstructorPct": 63.2,
+        "classesUsingTraits": 254,
+        "classesUsingTraitsPct": 6.1,
+        "traitUsesTotal": 416,
+        "traitUsesPerKloc": 1.22
+      },
+      "defensiveAndErrors": {
+        "totalCatches": 1559,
+        "catchAllGlobalCount": 343,
+        "catchAllPct": 22,
+        "catchAllPerKloc": 1.01,
+        "catchSpecificCount": 1216,
+        "catchSpecificPct": 78,
+        "multiCatchCount": 77,
+        "nonCapturingCatchCount": 554,
+        "totalThrows": 7041,
+        "throwsPerKloc": 20.68,
+        "errorSuppressionAtCount": 338,
+        "errorSuppressionPerKloc": 0.99,
+        "evalCount": 6,
+        "extractCount": 1,
+        "globalKeywordCount": 1,
+        "superglobalAccessCount": 374,
+        "superglobalsPerKloc": 1.1,
+        "compactCount": 11,
+        "backtickCount": 0,
+        "sampleErrorSuppression": [
+          "src/Symfony/Bridge/Doctrine/CacheWarmer/ProxyCacheWarmer.php:46",
+          "src/Symfony/Bridge/Monolog/Command/ServerLogCommand.php:112",
+          "src/Symfony/Bridge/PhpUnit/bin/simple-phpunit.php:180",
+          "src/Symfony/Bridge/PhpUnit/bin/simple-phpunit.php:193",
+          "src/Symfony/Bridge/PhpUnit/bin/simple-phpunit.php:196",
+          "src/Symfony/Bridge/PhpUnit/bin/simple-phpunit.php:241",
+          "src/Symfony/Bridge/PhpUnit/bin/simple-phpunit.php:345",
+          "src/Symfony/Bridge/PhpUnit/bin/simple-phpunit.php:347"
+        ],
+        "sampleGlobal": [
+          "src/Symfony/Bridge/PhpUnit/bin/simple-phpunit.php:21"
+        ],
+        "sampleEval": [
+          "src/Symfony/Bridge/PhpUnit/ClassExistsMock.php:88",
+          "src/Symfony/Bridge/PhpUnit/ClockMock.php:157",
+          "src/Symfony/Bridge/PhpUnit/DnsMock.php:180",
+          "src/Symfony/Component/DependencyInjection/ContainerBuilder.php:1203",
+          "src/Symfony/Component/DependencyInjection/LazyProxy/Instantiator/LazyServiceInstantiator.php:41",
+          "src/Symfony/Component/Routing/Matcher/Dumper/CompiledUrlMatcherDumper.php:132"
+        ],
+        "sampleExtract": [
+          "src/Symfony/Component/ErrorHandler/ErrorRenderer/HtmlErrorRenderer.php:595"
+        ],
+        "sampleCatchAll": [
+          "src/Symfony/Bridge/Doctrine/ContainerAwareEventManager.php:183 catch(\\Throwable)",
+          "src/Symfony/Bridge/Doctrine/Messenger/DoctrineDbalTransactionMiddleware.php:51 catch(\\Throwable)",
+          "src/Symfony/Bridge/Doctrine/Messenger/DoctrineTransactionMiddleware.php:40 catch(\\Throwable)",
+          "src/Symfony/Bridge/Doctrine/Middleware/IdleConnection/Listener.php:48 catch(\\Exception)",
+          "src/Symfony/Bridge/Doctrine/Security/RememberMe/DoctrineTokenProvider.php:181 catch(\\Exception)",
+          "src/Symfony/Bridge/Twig/Test/FormLayoutTestCase.php:60 catch(\\Exception)",
+          "src/Symfony/Bundle/FrameworkBundle/Command/AssetsInstallCommand.php:158 catch(\\Exception)",
+          "src/Symfony/Bundle/FrameworkBundle/Console/Application.php:189 catch(\\Throwable)"
+        ]
+      },
+      "documentation": {
+        "publicMethodsTotal": 16910,
+        "publicMethodsDocumented": 5856,
+        "publicMethodDocPct": 34.6,
+        "publicMethodsFullNativeTyped": 15639,
+        "publicMethodFullNativeTypedPct": 92.5,
+        "publicMethodsContractComplete": 15769,
+        "publicMethodContractCompletePct": 93.3,
+        "interfaceMethodsTotal": 1349,
+        "interfaceMethodsDocumented": 1155,
+        "interfaceMethodDocPct": 85.6,
+        "exceptionTypesCount": 431,
+        "testStrictTypesPct": 0,
+        "docblocks": {
+          "totalDocblocks": 15364,
+          "withParam": 2899,
+          "withReturn": 2936,
+          "withThrows": 1122,
+          "withTemplate": 149,
+          "withGenericRelation": 149,
+          "withPhpstanOrPsalmTag": 91,
+          "withImmutable": 1,
+          "withInternal": 1027,
+          "withDeprecated": 96,
+          "withRichShape": 1922
+        },
+        "genericsDocblocksPerKloc": 0.88,
+        "phpstanPsalmTagsPerKloc": 0.27
+      }
+    },
+    {
+      "meta": {
+        "name": "laravel-framework",
+        "originYear": 2011,
+        "domain": "Full-stack framework, container, pipelines, collections, ORM"
+      },
+      "inventory": {
+        "totalPhpFiles": 3203,
+        "phptFiles": 0,
+        "production": {
+          "files": 1679,
+          "lines": 279757,
+          "sloc": 130294
+        },
+        "test": {
+          "files": 1043,
+          "testCaseFiles": 1035,
+          "testHelperFiles": 8,
+          "strictTypesFiles": 9,
+          "lines": 295469,
+          "sloc": 230564
+        },
+        "fixture": {
+          "files": 268
+        },
+        "generated": {
+          "files": 0
+        },
+        "other": {
+          "files": 213
+        }
+      },
+      "testRatios": {
+        "testToSourceFileRatio": 0.62,
+        "testToSourceSlocRatio": 1.77
+      },
+      "strictness": {
+        "strictTypesFiles": 2,
+        "strictTypesPct": 0.1,
+        "totalParams": 16908,
+        "typedParams": 5641,
+        "typedParamsPct": 33.4,
+        "returnEligibleMethods": 12796,
+        "typedReturns": 1327,
+        "typedReturnsPct": 10.4,
+        "totalProperties": 3209,
+        "typedProperties": 457,
+        "typedPropertiesPct": 14.2,
+        "readonlyProperties": 25,
+        "readonlyPropertiesPct": 0.8,
+        "promotedProperties": 405
+      },
+      "types": {
+        "total": 1664,
+        "documentedTypes": 182,
+        "typeDocPct": 10.9,
+        "classes": 1289,
+        "concreteClasses": 1248,
+        "finalConcreteClasses": 3,
+        "finalConcretePct": 0.2,
+        "abstractClasses": 41,
+        "readonlyClasses": 0,
+        "readonlyClassPct": 0,
+        "interfaces": 177,
+        "traits": 192,
+        "enums": 6,
+        "backedEnums": 6,
+        "slocDist": {
+          "count": 1664,
+          "min": 3,
+          "median": 24,
+          "p75": 70,
+          "p90": 168,
+          "p95": 293,
+          "max": 2130,
+          "mean": 71.5
+        }
+      },
+      "interfaces": {
+        "count": 177,
+        "marker0": 27,
+        "small1To3": 96,
+        "medium4To7": 27,
+        "large8Plus": 27,
+        "pctLe3": 69.5,
+        "memberCountDist": {
+          "count": 177,
+          "min": 0,
+          "median": 2,
+          "p75": 4,
+          "p90": 11,
+          "p95": 17,
+          "max": 150,
+          "mean": 4.6
+        },
+        "largest": [
+          {
+            "name": "Enumerable",
+            "methods": 150,
+            "file": "src/Illuminate/Collections/Enumerable.php",
+            "line": 21
+          },
+          {
+            "name": "Application",
+            "methods": 32,
+            "file": "src/Illuminate/Contracts/Foundation/Application.php",
+            "line": 7
+          },
+          {
+            "name": "Session",
+            "methods": 27,
+            "file": "src/Illuminate/Contracts/Session/Session.php",
+            "line": 5
+          },
+          {
+            "name": "Container",
+            "methods": 24,
+            "file": "src/Illuminate/Contracts/Container/Container.php",
+            "line": 8
+          },
+          {
+            "name": "Filesystem",
+            "methods": 23,
+            "file": "src/Illuminate/Contracts/Filesystem/Filesystem.php",
+            "line": 5
+          }
+        ]
+      },
+      "methods": {
+        "totalImplemented": 13528,
+        "topLevelFunctions": 0,
+        "classMethods": 13528,
+        "staticClassMethods": 1116,
+        "staticMethodSharePct": 8.2,
+        "bodySlocDist": {
+          "count": 13528,
+          "min": 0,
+          "median": 2,
+          "p75": 6,
+          "p90": 12,
+          "p95": 17,
+          "max": 302,
+          "mean": 5
+        },
+        "totalLinesDist": {
+          "count": 13528,
+          "min": 3,
+          "median": 6,
+          "p75": 11,
+          "p90": 19,
+          "p95": 26,
+          "max": 306,
+          "mean": 9.4
+        },
+        "le15SlocPct": 93.8,
+        "le20SlocPct": 96.6,
+        "gt50SlocPct": 0.3,
+        "longest": [
+          {
+            "name": "MessageSelector::getPluralIndex",
+            "bodySloc": 302,
+            "totalLines": 306,
+            "file": "src/Illuminate/Translation/MessageSelector.php",
+            "line": 110
+          },
+          {
+            "name": "Vite::__invoke",
+            "bodySloc": 168,
+            "totalLines": 205,
+            "file": "src/Illuminate/Foundation/Vite.php",
+            "line": 384
+          },
+          {
+            "name": "LostConnectionDetector::causedByLostConnection",
+            "bodySloc": 87,
+            "totalLines": 96,
+            "file": "src/Illuminate/Database/LostConnectionDetector.php",
+            "line": 24
+          },
+          {
+            "name": "AboutCommand::gatherApplicationInformation",
+            "bodySloc": 83,
+            "totalLines": 104,
+            "file": "src/Illuminate/Foundation/Console/AboutCommand.php",
+            "line": 161
+          },
+          {
+            "name": "RouteUrlGenerator::formatParameters",
+            "bodySloc": 83,
+            "totalLines": 125,
+            "file": "src/Illuminate/Routing/RouteUrlGenerator.php",
+            "line": 184
+          }
+        ]
+      },
+      "architecture": {
+        "psr4CohesiveFiles": 1664,
+        "psr4CohesivePct": 99.1,
+        "multiTypeFiles": 0,
+        "zeroTypeFiles": 15,
+        "classesWithConstructor": 713,
+        "classesWithTypedDiDeps": 322,
+        "diConstructorPct": 45.2,
+        "classesUsingTraits": 309,
+        "classesUsingTraitsPct": 23.9,
+        "traitUsesTotal": 576,
+        "traitUsesPerKloc": 4.42
+      },
+      "defensiveAndErrors": {
+        "totalCatches": 313,
+        "catchAllGlobalCount": 151,
+        "catchAllPct": 48.2,
+        "catchAllPerKloc": 1.16,
+        "catchSpecificCount": 162,
+        "catchSpecificPct": 51.8,
+        "multiCatchCount": 23,
+        "nonCapturingCatchCount": 134,
+        "totalThrows": 888,
+        "throwsPerKloc": 6.82,
+        "errorSuppressionAtCount": 30,
+        "errorSuppressionPerKloc": 0.23,
+        "evalCount": 1,
+        "extractCount": 4,
+        "globalKeywordCount": 0,
+        "superglobalAccessCount": 59,
+        "superglobalsPerKloc": 0.45,
+        "compactCount": 3,
+        "backtickCount": 0,
+        "sampleErrorSuppression": [
+          "src/Illuminate/Auth/Recaller.php:21",
+          "src/Illuminate/Console/Scheduling/Event.php:233",
+          "src/Illuminate/Console/Scheduling/Event.php:236",
+          "src/Illuminate/Database/Connection.php:1135",
+          "src/Illuminate/Filesystem/Filesystem.php:230",
+          "src/Illuminate/Filesystem/Filesystem.php:232",
+          "src/Illuminate/Filesystem/Filesystem.php:312",
+          "src/Illuminate/Filesystem/Filesystem.php:554"
+        ],
+        "sampleGlobal": [],
+        "sampleEval": [
+          "src/Illuminate/Foundation/Console/ConfigCacheCommand.php:75"
+        ],
+        "sampleExtract": [
+          "src/Illuminate/Console/View/Components/Component.php:63",
+          "src/Illuminate/Database/Connectors/PostgresConnector.php:64",
+          "src/Illuminate/Filesystem/Filesystem.php:125",
+          "src/Illuminate/Filesystem/Filesystem.php:150"
+        ],
+        "sampleCatchAll": [
+          "src/Illuminate/Auth/Access/Gate.php:495 catch(Exception)",
+          "src/Illuminate/Broadcasting/BroadcastManager.php:325 catch(Throwable)",
+          "src/Illuminate/Bus/Batch.php:490 catch(Throwable)",
+          "src/Illuminate/Bus/DatabaseBatchRepository.php:357 catch(Throwable)",
+          "src/Illuminate/Bus/PendingBatch.php:378 catch(Throwable)",
+          "src/Illuminate/Bus/PendingBatch.php:425 catch(Throwable)",
+          "src/Illuminate/Bus/PendingBatch.php:471 catch(Throwable)",
+          "src/Illuminate/Cache/DatabaseLock.php:156 catch(Throwable)"
+        ]
+      },
+      "documentation": {
+        "publicMethodsTotal": 9697,
+        "publicMethodsDocumented": 9675,
+        "publicMethodDocPct": 99.8,
+        "publicMethodsFullNativeTyped": 1149,
+        "publicMethodFullNativeTypedPct": 11.8,
+        "publicMethodsContractComplete": 9690,
+        "publicMethodContractCompletePct": 99.9,
+        "interfaceMethodsTotal": 822,
+        "interfaceMethodsDocumented": 822,
+        "interfaceMethodDocPct": 100,
+        "exceptionTypesCount": 77,
+        "testStrictTypesPct": 0.9,
+        "docblocks": {
+          "totalDocblocks": 17509,
+          "withParam": 9979,
+          "withReturn": 12997,
+          "withThrows": 918,
+          "withTemplate": 369,
+          "withGenericRelation": 34,
+          "withPhpstanOrPsalmTag": 51,
+          "withImmutable": 0,
+          "withInternal": 35,
+          "withDeprecated": 41,
+          "withRichShape": 1667
+        },
+        "genericsDocblocksPerKloc": 3.09,
+        "phpstanPsalmTagsPerKloc": 0.39
+      }
+    }
+  ],
+  "recommendedTargets": {
+    "testToSourceSlocRatio": {
+      "targetMin": 0.8,
+      "flagBelow": 0.5,
+      "idealRange": [
+        1,
+        1.8
+      ],
+      "rationale": "Corpus aggregate is 1.30x (1.15x PHPUnit + 2,148 .phpt tests, 1.70x Symfony, 1.77x Laravel; 0.55x PHPStan plus 6,282 analysis fixture files)."
+    },
+    "methodBodySloc": {
+      "medianMax": 6,
+      "p90Max": 24,
+      "p95Max": 38,
+      "le20SlocMinPct": 85,
+      "gt50SlocMaxPct": 4,
+      "rationale": "Across 58,833 production methods, all 4 repos converge at median 1-3 SLOC, p90 12-24 SLOC, p95 17-41 SLOC, and 91.0% <= 20 body SLOC."
+    },
+    "typeSloc": {
+      "medianMax": 45,
+      "p90Max": 200,
+      "rationale": "Corpus median is 28 SLOC (17-38) and p90 is 158 SLOC (94-197)."
+    },
+    "interfaceMethodCount": {
+      "medianMax": 3,
+      "p90Max": 10,
+      "pctSmallLe3Min": 65,
+      "rationale": "82.4% of all 1,061 interfaces declare 0-3 methods (median 1, p90 6); wide interfaces are rare internal facades or closed algebraic lattices."
+    },
+    "strictTypes": {
+      "greenfieldMinPct": 95,
+      "warnBelowPct": 80,
+      "rationale": "Strict libraries (PHPUnit, PHPStan) enforce declare(strict_types=1) in 100% of production and test files; legacy BC frameworks (Symfony 0%, Laravel 0.1%) intentionally omit it to preserve scalar coercion."
+    },
+    "nativeTyping": {
+      "typedParamsMinPct": 80,
+      "typedReturnsMinPct": 80,
+      "typedPropertiesMinPct": 85,
+      "strictCoreRangePct": [
+        98,
+        100
+      ],
+      "rationale": "Aggregate achieves 80.6% params, 77.9% returns, and 85.7% properties; PHPUnit, PHPStan, and Symfony exceed 90% params and 98.5% returns/properties."
+    },
+    "finalConcreteClasses": {
+      "strictLibraryMinPct": 80,
+      "warnBelowPct": 35,
+      "rationale": "PHPUnit (99.7%) and PHPStan (96.9%) seal concrete classes by default; Symfony is transitioning (39.8%) while Laravel keeps classes open (0.2%) for framework extension."
+    },
+    "psr4CohesionPct": {
+      "targetMin": 95,
+      "rationale": "99.1% of 10,319 production files follow 1-namespace / 1-matching-type PSR-4 layout (98.4%-99.9%)."
+    },
+    "publicContractCompletenessPct": {
+      "targetMin": 90,
+      "rationale": "97.3% of 45,242 public methods provide either full native param+return types or an explicit PHPDoc contract (93.3%-100.0%)."
+    },
+    "errorHandling": {
+      "specificCatchMinPct": 60,
+      "catchAllMaxPer1kSloc": 1.5,
+      "rationale": "73.7% of 2,288 catches target specific exception classes; global catch(\\Throwable|\\Exception) averages 0.75/1k SLOC (0.16 PHPStan, 0.79 PHPUnit, 1.01 Symfony, 1.16 Laravel) at isolation boundaries."
+    },
+    "hygieneHazards": {
+      "errorSuppressionAtMaxPer1kSloc": 1,
+      "evalMax": 0,
+      "extractMax": 0,
+      "globalKeywordMax": 0,
+      "backtickMax": 0,
+      "rationale": "Corpus averages 0.69/1k @ suppressions (only around legacy C-extension functions + error check), 0 backticks, 1 global keyword, 5 extract() calls, and 10 eval() calls across 797,982 production SLOC."
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "schemaVersion": "1.0.0",
+  "corpus": {
+    "description": "Empirical measurements across non-generated .ts/.tsx production, runtime test, and type-test files in four foundational, pre-AI TypeScript repositories (excluding docs, examples, integrations, benchmarks, fixtures, tooling configs, and .d.ts declarations).",
+    "repositories": [
+      { "name": "zod", "founded": 2020, "version": "4.6.7", "archetype": "Runtime schema validation & static type inference" },
+      { "name": "query", "founded": 2019, "version": "5.108.6", "archetype": "Framework-agnostic async state core + multi-framework adapters" },
+      { "name": "core", "founded": 2018, "version": "3.5.47", "archetype": "Reactivity engine, virtual DOM runtime, and template compiler" },
+      { "name": "rxjs", "founded": 2015, "version": "9.0.0-beta.0", "archetype": "Composable reactive streams & cancellation primitives" }
+    ],
+    "combined": {
+      "prodFiles": 782,
+      "testFiles": 1110,
+      "typeTestFiles": 118,
+      "prodSloc": 120147,
+      "testSloc": 337271,
+      "typeTestSloc": 31510,
+      "totalTestSloc": 368781,
+      "testToProdFileRatio": 1.57,
+      "testToProdSlocRatio": 3.07,
+      "functions": {
+        "namedOrMethodCount": 4202,
+        "allBlockCount": 5992,
+        "namedSpan": { "median": 11, "p75": 23, "p90": 55, "p95": 106, "max": 2199, "le30Pct": 81.1 },
+        "namedBodySloc": { "median": 7, "p90": 40, "p95": 73 },
+        "allSpan": { "median": 9, "p90": 52, "p95": 87 }
+      },
+      "safety": {
+        "prod": {
+          "tsIgnore": 16,
+          "tsExpectError": 45,
+          "tsNocheck": 0,
+          "explicitAny": 2648,
+          "castAny": 641,
+          "genericAny": 1372,
+          "valueAny": 635,
+          "asUnknownAs": 80,
+          "explicitUnknown": 1715,
+          "nonNullExpr": 828,
+          "definiteAssignBang": 55
+        },
+        "prodPerKloc": {
+          "explicitAny": 22.04,
+          "castAny": 5.34,
+          "genericAny": 11.42,
+          "valueAny": 5.29,
+          "asUnknownAs": 0.67,
+          "explicitUnknown": 14.27,
+          "unknownToCastAnyRatio": 2.68,
+          "unknownToTotalAnyRatio": 0.65,
+          "nonNullExpr": 6.89,
+          "tsIgnore": 0.13,
+          "tsExpectError": 0.37,
+          "escapeHatches": 6.13
+        },
+        "test": {
+          "tsIgnore": 66,
+          "tsExpectError": 1003,
+          "explicitAny": 2415,
+          "castAny": 763,
+          "nonNullExpr": 1970
+        },
+        "testPerKloc": {
+          "tsExpectError": 2.72,
+          "castAny": 2.07,
+          "nonNullExpr": 5.34
+        }
+      },
+      "types": {
+        "interfaceDecls": 1150,
+        "typeAliasDecls": 1308,
+        "enumDecls": 46,
+        "constEnumDecls": 0,
+        "unionTypeAliases": 250,
+        "discriminatedUnionDecls": 33,
+        "readonlyTokens": 763,
+        "readonlyHelpers": 171,
+        "asConstCount": 95,
+        "typeMemberCount": 4137,
+        "readonlyTypeMemberCount": 390,
+        "interfaceToTypeRatio": 0.88,
+        "readonlyMemberPct": 9.4,
+        "readonlyPerKloc": 7.77
+      },
+      "modules": {
+        "totalImports": 2902,
+        "typeOnlyImports": 935,
+        "namedExports": 4609,
+        "defaultExports": 78,
+        "typeExports": 2061,
+        "reExports": 629,
+        "barrelFiles": 63,
+        "exportSymbolsTotal": 4379,
+        "exportSymbolsDocumented": 1077,
+        "typeOnlyImportPct": 32.2,
+        "namedToDefaultExportRatio": 59.1,
+        "exportJsDocCoveragePct": 24.6
+      },
+      "asyncError": {
+        "asyncKeywords": 90,
+        "promiseTypeRefs": 372,
+        "abortSignals": 105,
+        "teardownPatterns": 151,
+        "tryCount": 255,
+        "catchCount": 271,
+        "emptyCatchCount": 18,
+        "errorClassCount": 11
+      }
+    },
+    "byRepository": {
+      "zod": {
+        "prodFiles": 129,
+        "testFiles": 202,
+        "typeTestFiles": 0,
+        "prodSloc": 30818,
+        "testSloc": 42578,
+        "typeTestSloc": 0,
+        "testToProdSlocRatio": 1.38,
+        "functions": { "namedOrMethodCount": 1355, "namedSpan": { "median": 6, "p75": 13, "p90": 36, "p95": 110, "le30Pct": 89.2 }, "namedBodySloc": { "median": 4, "p90": 27 } },
+        "safetyProdPerKloc": { "explicitAny": 28.65, "castAny": 14.44, "genericAny": 7.43, "valueAny": 6.78, "asUnknownAs": 1.36, "explicitUnknown": 14.18, "unknownToCastAnyRatio": 0.98, "nonNullExpr": 3.28, "tsIgnore": 0.52, "tsExpectError": 0, "escapeHatches": 16.32 },
+        "types": { "interfaceDecls": 626, "typeAliasDecls": 466, "interfaceToTypeRatio": 1.34, "enumDecls": 2, "unionTypeAliases": 66, "discriminatedUnionDecls": 13, "readonlyPerKloc": 8.21, "readonlyMemberPct": 9.9, "asConstCount": 29 },
+        "modules": { "typeOnlyImportPct": 48.9, "namedExports": 2006, "defaultExports": 65, "namedToDefaultExportRatio": 30.9, "exportJsDocCoveragePct": 5.7 },
+        "subSlices": {
+          "exclLocales": { "prodFiles": 63, "prodSloc": 23021, "testToProdSlocRatio": 1.85, "fnMedian": 6, "fnP90": 23, "fnLe30Pct": 93.0, "namedExports": 2006, "defaultExports": 1 },
+          "v4CoreClassicExclLocales": { "prodFiles": 43, "prodSloc": 17944, "testToProdSlocRatio": 2.37, "fnMedian": 6, "fnP90": 23, "fnLe30Pct": 93.2, "namedExports": 1791, "defaultExports": 0 }
+        }
+      },
+      "query": {
+        "prodFiles": 278,
+        "testFiles": 241,
+        "typeTestFiles": 97,
+        "prodSloc": 31091,
+        "testSloc": 101116,
+        "typeTestSloc": 27042,
+        "testToProdSlocRatio": 4.12,
+        "functions": { "namedOrMethodCount": 900, "namedSpan": { "median": 13, "p75": 27, "p90": 65, "p95": 115, "le30Pct": 78.4 }, "namedBodySloc": { "median": 7, "p90": 38 } },
+        "safetyProdPerKloc": { "explicitAny": 22.93, "castAny": 0.71, "genericAny": 20.13, "valueAny": 2.09, "asUnknownAs": 0.68, "explicitUnknown": 27.82, "unknownToCastAnyRatio": 39.32, "nonNullExpr": 1.96, "tsIgnore": 0, "tsExpectError": 0.48, "escapeHatches": 1.38 },
+        "types": { "interfaceDecls": 185, "typeAliasDecls": 449, "interfaceToTypeRatio": 0.41, "enumDecls": 1, "unionTypeAliases": 65, "discriminatedUnionDecls": 10, "readonlyPerKloc": 4.89, "readonlyMemberPct": 2.6, "asConstCount": 30 },
+        "modules": { "typeOnlyImportPct": 45.1, "namedExports": 944, "defaultExports": 6, "namedToDefaultExportRatio": 157.3, "exportJsDocCoveragePct": 89.2 },
+        "subSlices": {
+          "queryCore": { "prodFiles": 23, "prodSloc": 5935, "testToProdSlocRatio": 4.25, "fnMedian": 9, "fnP90": 35, "fnLe30Pct": 87.1, "exportJsDocCoveragePct": 97.4, "unknownPerKloc": 43.47, "castAnyPerKloc": 2.02 }
+        }
+      },
+      "core": {
+        "prodFiles": 233,
+        "testFiles": 208,
+        "typeTestFiles": 21,
+        "prodSloc": 46733,
+        "testSloc": 92612,
+        "typeTestSloc": 4468,
+        "testToProdSlocRatio": 2.08,
+        "functions": { "namedOrMethodCount": 1507, "namedSpan": { "median": 13, "p75": 31, "p90": 62, "p95": 107, "le30Pct": 74.9 }, "namedBodySloc": { "median": 10, "p90": 46 } },
+        "safetyProdPerKloc": { "explicitAny": 17.57, "castAny": 3.49, "genericAny": 7.85, "valueAny": 6.23, "asUnknownAs": 0.32, "explicitUnknown": 6.14, "unknownToCastAnyRatio": 1.76, "nonNullExpr": 13.37, "tsIgnore": 0, "tsExpectError": 0.58, "escapeHatches": 3.81 },
+        "types": { "interfaceDecls": 251, "typeAliasDecls": 325, "interfaceToTypeRatio": 0.77, "enumDecls": 42, "unionTypeAliases": 102, "discriminatedUnionDecls": 8, "readonlyPerKloc": 2.12, "readonlyMemberPct": 0.4, "asConstCount": 7 },
+        "modules": { "typeOnlyImportPct": 20.8, "namedExports": 1358, "defaultExports": 7, "namedToDefaultExportRatio": 194.0, "exportJsDocCoveragePct": 14.2 }
+      },
+      "rxjs": {
+        "prodFiles": 142,
+        "testFiles": 459,
+        "typeTestFiles": 0,
+        "prodSloc": 11505,
+        "testSloc": 100965,
+        "typeTestSloc": 0,
+        "testToProdSlocRatio": 8.78,
+        "functions": { "namedOrMethodCount": 440, "namedSpan": { "median": 10, "p75": 22, "p90": 40, "p95": 55, "le30Pct": 83.2 }, "namedBodySloc": { "median": 7, "p90": 33 } },
+        "safetyProdPerKloc": { "explicitAny": 20.08, "castAny": 0.96, "genericAny": 13.04, "valueAny": 6.08, "asUnknownAs": 0.17, "explicitUnknown": 10.95, "unknownToCastAnyRatio": 11.45, "nonNullExpr": 3.56, "tsIgnore": 0, "tsExpectError": 0.26, "escapeHatches": 1.13 },
+        "types": { "interfaceDecls": 88, "typeAliasDecls": 68, "interfaceToTypeRatio": 1.29, "enumDecls": 1, "unionTypeAliases": 17, "discriminatedUnionDecls": 2, "readonlyPerKloc": 37.38, "readonlyMemberPct": 76.2, "asConstCount": 29 },
+        "modules": { "typeOnlyImportPct": 9.8, "namedExports": 301, "defaultExports": 0, "namedToDefaultExportRatio": 301.0, "exportJsDocCoveragePct": 9.4 },
+        "subSlices": {
+          "packagesRxjs": { "prodFiles": 125, "prodSloc": 7141, "testToProdSlocRatio": 13.09, "fnMedian": 8, "fnP90": 41, "readonlyMemberPct": 35.2, "abortAndTeardownPerKloc": 17.92 }
+        }
+      }
+    }
+  },
+  "recommendedTargets": {
+    "fnSpanMedianMax": 15,
+    "fnSpanP90Max": 55,
+    "fnLe30PctMin": 75,
+    "tsIgnorePerKlocMax": 0.25,
+    "asAnyPerKlocMax": 4.0,
+    "valueAnyPerKlocMax": 7.0,
+    "asUnknownAsPerKlocMax": 1.5,
+    "nonNullExprPerKlocMax": 6.0,
+    "unknownToCastAnyRatioMin": 1.0,
+    "namedExportShareMinPct": 95.0,
+    "typeOnlyImportMinPct": 20.0,
+    "exportJsDocRecommendedPct": 75.0,
+    "testToProdSlocRatioMin": 0.8
+  }
+}
