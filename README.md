@@ -6,6 +6,7 @@ A personal, central repository of [Agent Skills](https://agentskills.io) (`SKILL
 
 | Path | Purpose |
 | --- | --- |
+| `AGENTS.md` | Setup, sync, and direct-read instructions for cloud and local agents |
 | `skills/<name>/SKILL.md` | YAML frontmatter (`name`, `description`, optional metadata) + instructions |
 | `skills/<name>/references/`, `templates/` | Supporting Markdown, text, JSON, or YAML files |
 | `skills/<name>/scripts/` | Optional helper scripts (`.sh`, `.py`, `.js`, `.mjs`, `.ts`, `.rb`, `.ps1`) |
@@ -58,6 +59,16 @@ If a skill contains workflow details that should only be exposed to Zero-Data-Re
 ```bash
 bun run sync --target claude --zdr
 ```
+
+## Cloud agents
+
+Paste this prompt into a cloud coding agent (Claude Code on the web, Codex Cloud, OpenCode, Antigravity, etc.) to bootstrap this repository in its sandbox:
+
+```text
+Clone https://github.com/ashwnn/skills.git (or pull if already cloned), read its AGENTS.md, and set up its skills for this environment. Sync the skills to your skill directory (or read matching skills/*/SKILL.md files directly if your runtime doesn't reload skills mid-session), and respect the required_zdr policy.
+```
+
+See [AGENTS.md](AGENTS.md) for the full agent setup guide, including Node.js usage (`node scripts/sync-skills.mjs`) when Bun isn't installed and direct-read fallbacks for ephemeral sandboxes.
 
 ## Authoring a skill
 

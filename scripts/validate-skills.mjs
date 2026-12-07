@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Validates every skill under skills/ against skills.config.json.
-// Exits non-zero (and prints every error found) on any violation.
+// Runs under either Bun (`bun run validate`) or Node.js (`node scripts/validate-skills.mjs`).
+// Exits non-zero (and prints every error found) on any violation. See AGENTS.md for authoring rules.
 import { readFileSync, existsSync } from "node:fs";
 import { extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

@@ -1,7 +1,18 @@
 #!/usr/bin/env node
-// Syncs skills from skills/ into one or more local AI client skill directories.
+// Syncs skills from skills/ into one or more local or cloud AI client skill directories.
+// Runs under either Bun (`bun run sync`) or Node.js (`node scripts/sync-skills.mjs`).
+//
 // Defaults to symlinks (junctions on Windows, no admin privileges required) and
 // excludes `required_zdr: true` skills unless `--zdr` is passed.
+//
+// Cloud / ephemeral agent setup:
+//   1. Install deps with `bun install` (or `npm install` if Bun is unavailable).
+//   2. Sync with `bun run sync --all` (or `node scripts/sync-skills.mjs --all`),
+//      or target a specific client / workspace path via `--target <name|path>`.
+//   3. Pass `--copy` if your sandbox or client does not follow symlinks.
+//   4. If your runtime does not auto-load newly synced skills mid-session, read
+//      `skills/*/SKILL.md` directly. Never pass `--zdr` unless ZDR-cleared.
+//   See AGENTS.md for full cloud agent instructions.
 import {
   cpSync,
   existsSync,
@@ -180,15 +191,22 @@ function parseArgs(argv) {
       dryRun = true;
     } else if (arg === "--help" || arg === "-h") {
       console.log(`Usage: bun run sync [options]
+   or: node scripts/sync-skills.mjs [options]
 
 Options:
   -t, --target <name|path>  Target client (agents, claude, codex, opencode) or custom path.
                             Repeatable or comma-separated. Defaults to "agents" (~/.agents/skills).
   --all                     Sync to all configured client targets.
-  --copy                    Copy skill directories instead of symlinking.
-  --zdr                     Include skills marked required_zdr: true (excluded by default).
+  --copy                    Copy skill directories instead of symlinking (useful in sandboxes
+                            where symlinks are not followed).
+  --zdr                     Include skills marked required_zdr: true (excluded by default;
+                            only pass in ZDR-cleared environments).
   --prune                   Remove previously synced skills that are no longer eligible.
   --dry-run                 Show what would change without modifying disk.
+
+Cloud agents:
+  Run with --all (or --target <workspace>/.claude/skills) after \`bun install\` / \`npm install\`.
+  If skills are not reloaded mid-session, read skills/*/SKILL.md directly. See AGENTS.md.
 `);
       process.exit(0);
     } else {
