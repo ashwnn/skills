@@ -1123,6 +1123,9 @@ export function auditGoRepo(targetDir, options = {}) {
     },
   ];
 
+  if (state.totalGoFiles === 0 && state.skippedGeneratedFiles === 0) {
+    throw new Error(`No .go files found under ${absRoot}; nothing was audited. Check the path and --exclude.`);
+  }
   state.longestFuncs.sort((a, b) => b.lines - a.lines);
   state.largestInterfaces.sort((a, b) => b.methods - a.methods);
 

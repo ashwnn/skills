@@ -25,10 +25,20 @@ Required fields:
 - `name`: Lowercase kebab-case (`^[a-z0-9]+(-[a-z0-9]+)*$`), max 64 chars, **must match the directory name**.
 - `description`: Concise, non-empty summary of *what* the skill does and *when* to activate it (max 1,024 chars).
 
-Recommended optional fields:
-- `version`: Semver string (`^\d+\.\d+\.\d+$`, e.g., `"1.0.0"`).
-- `tags`: Array of lowercase string tags for discovery.
-- `license`, `compatibility`, `metadata`, `required_zdr` (boolean, only when ZDR-restricted).
+Top-level fields are limited to the Agent Skills specification: `name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`. Repository-specific fields go under `metadata`, whose values must be strings:
+- `metadata.version`: Semver string (`^\d+\.\d+\.\d+$`, e.g., `"1.0.0"`). Bump it when behavior changes.
+- `metadata.tags`: Comma-separated lowercase kebab-case tags (e.g., `"rust, architecture"`).
+- `metadata.required_zdr`: `"true"` only when the skill is ZDR-restricted.
+
+The `description` must state when to activate the skill ("Use when ..."); the validator rejects descriptions without a trigger clause.
+
+## Trigger Evals
+
+Ship `evals/triggers.json` with at least three `should_trigger` prompts and three `should_not_trigger` near-miss prompts (requests that belong to a neighbouring skill). Replace the scaffolded placeholders with realistic user requests, then measure the description with the repository's trigger eval runner.
+
+## Script Paths
+
+Write commands as `<skill-dir>/scripts/<file>` and say that `<skill-dir>` is the directory containing `SKILL.md`. An agent's working directory is the target project, not the skill folder.
 
 ## Progressive Disclosure & Size Budgets
 

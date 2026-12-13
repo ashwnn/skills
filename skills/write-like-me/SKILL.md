@@ -1,6 +1,9 @@
 ---
 name: write-like-me
-description: Draft or revise emails, messages, updates, and longer prose in Ashwin's writing voice when asked to write on his behalf or match his style. Adapt to the audience and the specific request.
+description: Draft or revise emails, messages, updates, and longer prose in Ashwin's writing voice. Use when asked to write on his behalf, to "write like me", or to make a draft sound like him; adapt to the audience and the specific request.
+metadata:
+  version: "1.0.0"
+  tags: "writing, voice, email"
 ---
 
 # Ashwin's writing style

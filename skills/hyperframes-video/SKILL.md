@@ -1,16 +1,13 @@
 ---
 name: hyperframes-video
 description: Create, edit, storyboard, audit, and render deterministic programmatic videos with HyperFrames (HTML, CSS, GSAP, Canvas/WebGL, audio, and captions rendered frame-by-frame to MP4/WebM). Use when building launch videos, explainers, social vertical clips, data motion graphics, or reviewing HyperFrames compositions for seek determinism and visual craft.
-version: "1.0.0"
-tags:
-  - video
-  - hyperframes
-  - motion-graphics
-  - gsap
-  - programmatic-video
-  - deterministic-rendering
 license: Apache-2.0
+metadata:
+  version: "1.0.0"
+  tags: "video, hyperframes, motion-graphics, gsap, programmatic-video, deterministic-rendering"
 ---
+
+> `<skill-dir>` in the commands below is the directory that contains this `SKILL.md`. Run the script from there by path against the target project; do not copy it into the project.
 
 # HyperFrames Video
 
@@ -33,7 +30,7 @@ Create and audit deterministic programmatic videos using **HyperFrames** (HTML/C
 4. **Sync sound & captions:** Films `> 15 s` require a music bed (`-16 to -14 LUFS`, `<= -1 dBTP`) and zero-onset SFX `~33 ms` after visual impact. Keep captions on one `data-track-kind="captions"` host with inline `TRANSCRIPT`.
 5. **Audit, gate, preview & render:**
    ```bash
-   bun scripts/audit-hyperframes.mjs .
+   bun <skill-dir>/scripts/audit-hyperframes.mjs .
    npx hyperframes check --json --snapshots
    npx hyperframes snapshot --review
    npx hyperframes preview --background
@@ -68,8 +65,8 @@ Create and audit deterministic programmatic videos using **HyperFrames** (HTML/C
 Run the zero-dependency static auditor on any project or collection:
 
 ```bash
-bun scripts/audit-hyperframes.mjs /path/to/project --json
-node scripts/audit-hyperframes.mjs /path/to/project --strict
+bun <skill-dir>/scripts/audit-hyperframes.mjs /path/to/project --json
+node <skill-dir>/scripts/audit-hyperframes.mjs /path/to/project --strict
 ```
 
 ## Supporting Material

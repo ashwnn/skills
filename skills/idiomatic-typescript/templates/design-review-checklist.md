@@ -27,4 +27,6 @@ Use this checklist when designing a new TypeScript package, auditing module boun
 - [ ] **Cohesive function spans**: Functions/methods are focused (target median `<= 15` lines, p90 `<= 55` lines, `>= 75%` under 30 lines) with early returns keeping nesting shallow.
 - [ ] **Typed errors & explicit catches**: Custom `Error` subclasses preserve stack/cause/structured metadata; `catch` blocks narrow `unknown` (`instanceof`, guards) and never silently swallow unexpected errors.
 - [ ] **Runtime + type-level tests**: Complex generic APIs ship both runtime tests and `*.test-d.ts` assertions (testing positive inference and `@ts-expect-error` negative cases) with test SLOC `>= 0.80x` production SLOC.
-- [ ] **Quantitative audit**: Run `bun scripts/audit-typescript.mjs <repo>` (or `node scripts/audit-typescript.mjs <repo>`) and resolve any `[WARN]` checks or hotspot files.
+- [ ] **Quantitative audit**: Run `bun <skill-dir>/scripts/audit-typescript.mjs <repo>` (or `node <skill-dir>/scripts/audit-typescript.mjs <repo>`) and resolve any `[WARN]` checks or hotspot files.
+
+`<skill-dir>` is the directory that contains this skill's `SKILL.md`.

@@ -2,20 +2,32 @@
   "allowed_frontmatter_fields": [
     "name",
     "description",
-    "version",
-    "tags",
-    "required_zdr",
     "license",
     "compatibility",
-    "metadata"
+    "metadata",
+    "allowed-tools"
   ],
   "required_frontmatter_fields": [
     "name",
     "description"
   ],
-  "allowed_file_extensions": [".md", ".txt", ".json", ".yaml", ".yml"],
+  "allowed_file_extensions": [
+    ".md",
+    ".txt",
+    ".json",
+    ".yaml",
+    ".yml"
+  ],
   "script_dir_prefix": "scripts/",
-  "allowed_script_extensions": [".sh", ".py", ".js", ".mjs", ".ts", ".rb", ".ps1"],
+  "allowed_script_extensions": [
+    ".sh",
+    ".py",
+    ".js",
+    ".mjs",
+    ".ts",
+    ".rb",
+    ".ps1"
+  ],
   "max_file_size_bytes": 200000,
   "max_files_per_skill": 20,
   "max_primary_body_bytes": 32000,
@@ -26,5 +38,10 @@
     "claude": "~/.claude/skills",
     "codex": "~/.codex/skills",
     "opencode": "~/.config/opencode/skills"
-  }
+  },
+  "max_name_length": 64,
+  "max_description_length": 1024,
+  "description_trigger_pattern": "\\b[Uu]se (this skill )?(when|for|before|after|whenever)\\b",
+  "allowed_tags_pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+  "min_trigger_evals": 3
 }

@@ -575,6 +575,9 @@ export function auditComponents(targetDir, targets, options = {}) {
     }
   }
   walk(targetDir);
+  if (tsxFiles.length === 0) {
+    throw new Error(`No component (.tsx, .jsx) files found under ${targetDir}; nothing was audited. Check the path and --exclude.`);
+  }
 
   const cssInfo = analyzeCssTokens(cssFiles, targetDir);
   const allResults = tsxFiles.map((f) => analyzeTsxFile(f.full, f.rel, cssInfo));

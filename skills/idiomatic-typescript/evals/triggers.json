@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Review this TypeScript PR. There are a lot of `any` casts.",
+    "Design the types for a new TypeScript library's public API.",
+    "Refactor this module to validate data at the boundary instead of casting.",
+    "Audit our TypeScript codebase's type safety."
+  ],
+  "should_not_trigger": [
+    "Build a React Dialog component with Tailwind.",
+    "Upgrade TypeScript from 5 to 6.",
+    "Review this C# service.",
+    "Write a bash script to rotate logs."
+  ]
+}

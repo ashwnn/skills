@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Threat model our customer-support agent that can read tickets and issue refunds through tools.",
+    "Test this RAG chatbot for indirect prompt injection through retrieved documents.",
+    "Review our MCP server setup for tool poisoning and excessive permissions.",
+    "How should we stop our coding agent from leaking API keys it reads from the repo?"
+  ],
+  "should_not_trigger": [
+    "Write a system prompt that makes our bot sound friendlier.",
+    "Review this pull request for bugs.",
+    "Connect the context-mode MCP server to Claude Code on my laptop.",
+    "Assess our Azure subscription for publicly exposed storage."
+  ]
+}

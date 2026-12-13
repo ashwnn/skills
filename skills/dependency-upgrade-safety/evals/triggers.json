@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Bump React from 18 to 19.",
+    "Review this Dependabot PR that upgrades lodash.",
+    "There's a CVE in our version of jsonwebtoken. What should we upgrade to?",
+    "We need to move from .NET 8 to .NET 10. Plan it."
+  ],
+  "should_not_trigger": [
+    "Add zod to the project and validate this form.",
+    "Which HTTP client library should I use for a new project?",
+    "Review this PR that adds a new feature.",
+    "Why is my npm install failing with EACCES?"
+  ]
+}

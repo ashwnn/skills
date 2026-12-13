@@ -27,4 +27,6 @@ Use this checklist when designing new UI primitives, assembling a design system,
 - [ ] **Overlays, tables & async states**: Modals/drawers trap focus, restore focus on close, support `Escape`, and carry a `DialogTitle`/`aria-label`; tables wrap in `overflow-x-auto`; loading buttons preserve width and prevent double-submission.
 
 ## 4. Automated Verification
-- [ ] **Quantitative UI audit passes**: Run `bun scripts/audit-ui-components.mjs <components-dir> --strict` (or `node ...`) with zero unexplained `[WARN]` checks or raw clickable container findings.
+- [ ] **Quantitative UI audit passes**: Run `bun <skill-dir>/scripts/audit-ui-components.mjs <components-dir> --strict` (or `node ...`) with zero unexplained `[WARN]` checks or raw clickable container findings.
+
+`<skill-dir>` is the directory that contains this skill's `SKILL.md`.

@@ -1,16 +1,12 @@
 ---
 name: html-presentations
 description: Create, review, and audit local, runnable, exportable zero-dependency HTML presentations—combining visual style discovery, fixed 16:9 viewport-locked staging, token-based theming, presenter mode with speaker notes and timer, inline editing, and print-to-PDF export. Composes explicitly with frontend-design-taste, frontend-motion-craft, and frontend-ui-components. Use when building pitch decks, technical talks, demos, reading handouts, converting PPTX to HTML, or auditing HTML slide decks.
-version: 1.0.0
-tags:
-  - presentations
-  - slides
-  - html
-  - design
-  - motion
-  - accessibility
-  - export
+metadata:
+  version: "1.0.0"
+  tags: "presentations, slides, html, design, motion, accessibility, export"
 ---
+
+> `<skill-dir>` in the commands below is the directory that contains this `SKILL.md`. Run the script from there by path against the target project; do not copy it into the project.
 
 # HTML Presentations
 
@@ -51,9 +47,9 @@ Author one self-contained `.html` file (CSS and JS inline; local images relative
 ### 4. Automated Audit & Visual QA
 Run the zero-dependency static auditor before finalizing:
 ```sh
-node scripts/audit-deck.mjs path/to/presentation.html --strict
+node <skill-dir>/scripts/audit-deck.mjs path/to/presentation.html --strict
 ```
-Works identically with `bun scripts/audit-deck.mjs`. Pass `--json` for structured findings. Inspect rendered screenshots at `1280×720` and a mobile viewport (checking panel overlap, not just `scrollHeight`), verify Print-to-PDF preview, and review [`templates/deck-review-checklist.md`](templates/deck-review-checklist.md).
+Works identically with `bun <skill-dir>/scripts/audit-deck.mjs`. Pass `--json` for structured findings. Inspect rendered screenshots at `1280×720` and a mobile viewport (checking panel overlap, not just `scrollHeight`), verify Print-to-PDF preview, and review [`templates/deck-review-checklist.md`](templates/deck-review-checklist.md).
 
 ### 5. Delivery & Export
 Clean up any temporary preview folder, summarize file path and keyboard shortcuts (`←/→`, `F`, `S`, `N`, `O`, `E`, `Ctrl/Cmd+S`), and offer Print-to-PDF or headless screenshot export guidance.

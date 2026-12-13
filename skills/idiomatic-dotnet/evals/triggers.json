@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Review this C# PR for async and allocation problems.",
+    "Design the public API for a new .NET library.",
+    "Refactor this service to stop blocking on .Result.",
+    "Audit our .NET solution's code health."
+  ],
+  "should_not_trigger": [
+    "Review this Go package for idiomatic style.",
+    "Write a Liquibase migration that adds a column.",
+    "Upgrade the project from .NET 8 to .NET 10.",
+    "Fix this TypeScript type error."
+  ]
+}

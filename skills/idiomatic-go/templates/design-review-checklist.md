@@ -28,4 +28,6 @@ Use this template when reviewing a new Go package, concurrency change, public AP
 - [ ] **Proportional test coverage**: Behavioral changes carry matching tests (target: test-to-source LOC >= 0.70; corpus median/agg 1.59).
 - [ ] **Table-driven clarity & fakes**: Variant cases use clean table-driven tests; dependencies are exercised via lightweight in-memory fakes rather than brittle mock frameworks.
 - [ ] **Concurrency determinism**: Tests synchronize via channels/barriers instead of `time.Sleep`, pass `-race`, and verify no leaked goroutines.
-- [ ] **Automated metric check**: Run `node scripts/audit-go.mjs <repo-path>` to inspect regressions against corpus guardrails.
+- [ ] **Automated metric check**: Run `node <skill-dir>/scripts/audit-go.mjs <repo-path>` to inspect regressions against corpus guardrails.
+
+`<skill-dir>` is the directory that contains this skill's `SKILL.md`.

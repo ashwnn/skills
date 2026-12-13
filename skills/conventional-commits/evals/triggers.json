@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Commit these changes.",
+    "Write a commit message for what's staged.",
+    "Squash the last three commits into one.",
+    "Is `Fixed bug in login` a valid commit message?"
+  ],
+  "should_not_trigger": [
+    "Open a pull request for this branch.",
+    "Explain what this commit changed.",
+    "Write the changelog entry for the 2.0 release notes page.",
+    "Rebase my branch onto main without changing any commits."
+  ]
+}

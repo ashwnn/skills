@@ -1,13 +1,9 @@
 ---
 name: harness-setup
 description: Set up, connect, verify, and maintain MCP servers and agent plugins (such as context-mode and basic-memory) across AI coding harnesses (Claude Code, Codex, OpenCode, Antigravity, Gemini CLI, Cursor). Use when bootstrapping a machine or harness, connecting the default MCP/plugin stack, adding a new MCP or plugin to the catalog, or troubleshooting MCP/plugin connections.
-version: 1.0.0
-tags:
-  - setup
-  - mcp
-  - plugins
-  - harness
-  - tooling
+metadata:
+  version: "1.0.0"
+  tags: "setup, mcp, plugins, harness, tooling"
 ---
 
 # Harness Setup (MCPs & Plugins)

@@ -1,16 +1,12 @@
 ---
 name: frontend-design-taste
 description: Design, implement, review, and audit web interfaces for high visual taste, optical craft, and Web Interface Guidelines compliance—eliminating generic AI UI slop while enforcing accessibility, form ergonomics, layout stability, and micro-detail polish. Use when building landing pages, product apps, or components, reviewing UI diffs, fixing CLS/mobile quirks, or running automated frontend UI audits.
-version: 1.0.0
-tags:
-  - frontend
-  - design
-  - ui
-  - ux
-  - accessibility
-  - visual-craft
-  - css
+metadata:
+  version: "1.0.0"
+  tags: "frontend, design, ui, ux, accessibility, visual-craft, css"
 ---
+
+> `<skill-dir>` in the commands below is the directory that contains this `SKILL.md`. Run the script from there by path against the target project; do not copy it into the project.
 
 # Frontend Design Taste & Web Interface Craft
 
@@ -53,9 +49,9 @@ Reject statistical LLM UI defaults on sight:
 ### 5. Run Static Audit & Checklist Review
 Run the bundled zero-dependency auditor before finishing any frontend task:
 ```sh
-bun scripts/audit-web-ui.mjs <target-dir>
+bun <skill-dir>/scripts/audit-web-ui.mjs <target-dir>
 ```
-Works identically with `node scripts/audit-web-ui.mjs <target-dir>`. Pass `--json` for machine-readable output or `--strict` to fail on hard errors (`outline-none`, non-semantic clicks, missing `alt`, blocked paste, disabled zoom, unsafe `target="_blank"`, unlabeled icon buttons). Complete verification with [`templates/interface-audit-checklist.md`](templates/interface-audit-checklist.md).
+Works identically with `node <skill-dir>/scripts/audit-web-ui.mjs <target-dir>`. Pass `--json` for machine-readable output or `--strict` to fail on hard errors (`outline-none`, non-semantic clicks, missing `alt`, blocked paste, disabled zoom, unsafe `target="_blank"`, unlabeled icon buttons). Complete verification with [`templates/interface-audit-checklist.md`](templates/interface-audit-checklist.md).
 
 ## Quantitative Craft Thresholds
 

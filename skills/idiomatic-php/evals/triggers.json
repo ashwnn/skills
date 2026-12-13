@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Review this PHP pull request.",
+    "Refactor this Laravel service class to be properly typed and testable.",
+    "Get this PHP library passing PHPStan at a higher level.",
+    "Audit our PHP codebase's structure and test quality."
+  ],
+  "should_not_trigger": [
+    "Review this TypeScript library.",
+    "Upgrade our app from PHP 8.1 to 8.4.",
+    "Install WordPress on this server.",
+    "Write a SQL migration for the users table."
+  ]
+}

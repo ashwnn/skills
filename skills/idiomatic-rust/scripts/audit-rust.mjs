@@ -787,7 +787,7 @@ function median(sorted) {
 function auditRepo(targetDir, targets) {
   const { rsFiles, cargoFiles } = walkFiles(targetDir);
   if (rsFiles.length === 0) {
-    throw new Error(`No .rs files found under ${targetDir}`);
+    throw new Error(`No .rs files found under ${targetDir}; nothing was audited. Check the path and --exclude.`);
   }
 
   let prodSloc = 0,
@@ -1001,8 +1001,13 @@ if (args.help) {
   process.exit(0);
 }
 
-const targets = loadTargets();
-const result = auditRepo(args.targetDir, targets);
+let result;
+try {
+  result = auditRepo(args.targetDir, loadTargets());
+} catch (err) {
+  console.error(`audit-rust error: ${err instanceof Error ? err.message : String(err)}`);
+  process.exit(1);
+}
 
 if (args.json) {
   console.log(JSON.stringify(result, null, 2));

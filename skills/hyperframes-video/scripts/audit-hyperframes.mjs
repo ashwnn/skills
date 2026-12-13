@@ -74,8 +74,8 @@ const BUNDLED_FONTS = new Set([
 
 function usage() {
   console.log(`Usage:
-  bun scripts/audit-hyperframes.mjs [target-dir] [options]
-  node scripts/audit-hyperframes.mjs [target-dir] [options]
+  bun <skill-dir>/scripts/audit-hyperframes.mjs [target-dir] [options]
+  node <skill-dir>/scripts/audit-hyperframes.mjs [target-dir] [options]
 
 Options:
   --json              Emit machine-readable JSON report

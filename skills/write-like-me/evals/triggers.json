@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Write an email to my landlord about the broken heater, in my voice.",
+    "Draft a project update for the team that sounds like me.",
+    "Rewrite this message so it sounds like I wrote it.",
+    "Reply to this thread on my behalf."
+  ],
+  "should_not_trigger": [
+    "Write a commit message for these changes.",
+    "Write API documentation for this endpoint.",
+    "Proofread this paragraph for grammar only.",
+    "Write a formal legal notice."
+  ]
+}

@@ -74,3 +74,14 @@ export function listSkillFiles(dirPath) {
 export function fileSize(path) {
   return statSync(path).size;
 }
+
+/** Read repo-specific fields from the spec's `metadata` map (string values). */
+export function skillMeta(frontmatter) {
+  const meta = frontmatter?.metadata && typeof frontmatter.metadata === "object" ? frontmatter.metadata : {};
+  const tags = typeof meta.tags === "string" ? meta.tags.split(",").map((t) => t.trim()).filter(Boolean) : [];
+  return {
+    version: typeof meta.version === "string" ? meta.version : undefined,
+    tags,
+    requiredZdr: meta.required_zdr === true || meta.required_zdr === "true",
+  };
+}

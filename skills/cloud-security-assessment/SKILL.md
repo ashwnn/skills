@@ -1,12 +1,9 @@
 ---
 name: cloud-security-assessment
 description: Assessment methodology for authorized cloud environments (AWS, Azure, GCP) - identity and IAM privilege-path analysis, public exposure, metadata-service and SSRF reach, secrets, logging gaps, and evidence-backed reporting. Use when reviewing a cloud account, subscription, or project, when planning or executing an authorized cloud penetration test, or when hardening cloud infrastructure and CI/CD trust.
-version: 1.0.0
-tags:
-  - security
-  - cloud
-  - offensive
-  - defensive
+metadata:
+  version: "1.0.0"
+  tags: "security, cloud, offensive, defensive"
 ---
 
 # Cloud Security Assessment

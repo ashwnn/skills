@@ -1,6 +1,6 @@
 # .NET Design and Code Review Checklist
 
-Use this checklist when designing a new .NET assembly/API or reviewing a pull request. Run `scripts/audit-dotnet.mjs` first when evaluating a full repository or module.
+Use this checklist when designing a new .NET assembly/API or reviewing a pull request. Run `node <skill-dir>/scripts/audit-dotnet.mjs` first when evaluating a full repository or module.
 
 ## 1. Type Design & Mutability
 - [ ] Value concepts (`struct`) are small, immutable, marked `readonly struct`, and implement `IEquatable<T>` (plus explicit handling so `default(T)` is valid and safe).
@@ -30,3 +30,5 @@ Use this checklist when designing a new .NET assembly/API or reviewing a pull re
 - [ ] `catch (Exception)` appears only at explicit failure-isolation boundaries (logging dispatcher, resilience wrapper, transport loop) and always reports/records or wraps—never swallows silently.
 - [ ] Build enables warnings-as-errors, nullable annotations, XML doc generation (`>= 95%` coverage on externally visible types/members), and public API compatibility tracking where shipped as a library.
 - [ ] Tests avoid `Thread.Sleep` and real wall-clock assertions, cover `default(T)`, null/range guards, overflow boundaries, and cancellation timing, and maintain strong test-to-source coverage (target `>= 0.9x` SLOC).
+
+`<skill-dir>` is the directory that contains this skill's `SKILL.md`.

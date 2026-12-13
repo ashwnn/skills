@@ -1,13 +1,12 @@
 ---
 name: idiomatic-typescript
-description: Design, implement, refactor, review, and audit TypeScript libraries and applications using timeless, version-agnostic type-system, boundary-validation, lifecycle, and module-hygiene principles empirically distilled from Zod, TanStack Query, Vue Core, and RxJS.
-version: 1.0.0
-tags:
-  - typescript
-  - architecture
-  - type-safety
-  - code-review
+description: "Design, implement, refactor, review, and audit TypeScript libraries and applications using timeless, version-agnostic type-system, boundary-validation, lifecycle, and module-hygiene principles empirically distilled from Zod, TanStack Query, Vue Core, and RxJS. Use when designing a TypeScript library or app module, reviewing a TypeScript PR, removing `any`/unsafe casts, or auditing a TypeScript repository."
+metadata:
+  version: "1.0.0"
+  tags: "typescript, architecture, type-safety, code-review"
 ---
+
+> `<skill-dir>` in the commands below is the directory that contains this `SKILL.md`. Run the script from there by path against the target project; do not copy it into the project.
 
 # Idiomatic TypeScript
 
@@ -36,9 +35,9 @@ Apply enduring, version-agnostic engineering principles calibrated against four 
 
 1. **Baseline audit** (for existing repositories):
    ```sh
-   bun scripts/audit-typescript.mjs /path/to/ts-repo
+   bun <skill-dir>/scripts/audit-typescript.mjs /path/to/ts-repo
    ```
-   Also works with `node scripts/audit-typescript.mjs`. Pass `--json` for structured metrics, `--strict` to exit non-zero on `[WARN]` checks, or `--exclude dir1,dir2` to ignore generated/fixture paths.
+   Also works with `node <skill-dir>/scripts/audit-typescript.mjs`. Pass `--json` for structured metrics, `--strict` to exit non-zero on `[WARN]` checks, or `--exclude dir1,dir2` to ignore generated/fixture paths.
 2. **Verify compiler & boundary posture**: Confirm `strict: true` (plus `noUncheckedIndexedAccess`, `noImplicitOverride`, `noImplicitReturns`, `isolatedModules` where applicable), inspect any `[WARN]` escape-hatch densities, and trace every `unknown` boundary.
 3. **Review or refactor against the checklist**: Walk through [`templates/design-review-checklist.md`](templates/design-review-checklist.md) and apply the focused reference guides below.
 

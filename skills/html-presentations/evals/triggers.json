@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Make a slide deck for my conference talk as a single HTML file.",
+    "Build a pitch deck I can present with speaker notes and export to PDF.",
+    "Review this HTML presentation. Some slides overflow on smaller screens.",
+    "Turn this outline into slides."
+  ],
+  "should_not_trigger": [
+    "Render a 20 second product launch video.",
+    "Build a landing page for our product.",
+    "Write a blog post from this outline.",
+    "Add a carousel component to our React app."
+  ]
+}

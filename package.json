@@ -8,6 +8,10 @@
   "scripts": {
     "validate": "bun scripts/validate-skills.mjs",
     "sync": "bun scripts/sync-skills.mjs",
+    "index": "bun scripts/generate-index.mjs",
+    "index:check": "bun scripts/generate-index.mjs --check",
+    "eval:triggers": "bun scripts/eval-triggers.mjs",
+    "check": "bun scripts/validate-skills.mjs && bun scripts/generate-index.mjs --check && vitest run",
     "test": "vitest run",
     "test:watch": "vitest"
   },

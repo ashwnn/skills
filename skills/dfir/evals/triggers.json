@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "We think a server was compromised last night. Help me collect evidence without destroying it.",
+    "Analyze this memory image and these event logs and reconstruct the attacker's timeline.",
+    "We've been hit by ransomware. What do we do in the first hour?",
+    "Build an incident response plan for a stolen cloud access key."
+  ],
+  "should_not_trigger": [
+    "Write the postmortem for yesterday's database outage.",
+    "Harden our Active Directory against Kerberoasting.",
+    "Review this code for security vulnerabilities.",
+    "Set up centralized logging for our Kubernetes cluster."
+  ]
+}

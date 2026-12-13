@@ -1111,6 +1111,9 @@ function runAudit(targetPath, opts) {
   const files = stat.isFile()
     ? [{ full: absTarget, rel: basename(absTarget), name: basename(absTarget) }]
     : walkCsFiles(absTarget, rootDir);
+  if (files.length === 0) {
+    throw new Error(`No .cs files found under ${absTarget}; nothing was audited. Check the path and --exclude.`);
+  }
 
   const counts = {
     production: { files: 0, totalLines: 0, sloc: 0 },

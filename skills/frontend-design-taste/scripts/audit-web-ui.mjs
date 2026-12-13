@@ -853,6 +853,9 @@ export function auditWebUi(targetPath, extraExcludes = []) {
   }
 
   files.sort((a, b) => a.rel.localeCompare(b.rel));
+  if (files.length === 0) {
+    throw new Error(`No UI source (.tsx, .jsx, .html, .vue, .svelte, .css) files found under ${absTarget}; nothing was audited. Check the path and --exclude.`);
+  }
 
   const perFile = files.map((f) => auditFile(f.full, f.rel, thresholds, rulesById));
   const allFindings = perFile.flatMap((r) => r.findings);

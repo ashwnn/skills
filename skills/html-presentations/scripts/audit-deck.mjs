@@ -1090,6 +1090,9 @@ export function auditDecks(targetPath, extraExcludes = []) {
   }
 
   files.sort((a, b) => a.rel.localeCompare(b.rel));
+  if (files.length === 0) {
+    throw new Error(`No HTML deck files found under ${absTarget}; nothing was audited. Check the path and --exclude.`);
+  }
   const decks = files.map((f) => auditDeckFile(f.full, f.rel, thresholds, rulesById));
   const allFindings = decks.flatMap((d) => d.findings);
 

@@ -1,6 +1,6 @@
 # PHP Design and Code Review Checklist
 
-Use this checklist when designing a new PHP library/module or reviewing a pull request. Run `scripts/audit-php.mjs` first when evaluating an entire repository.
+Use this checklist when designing a new PHP library/module or reviewing a pull request. Run `node <skill-dir>/scripts/audit-php.mjs` first when evaluating an entire repository.
 
 ## 1. Type Design, Strictness & Immutability
 - [ ] New files declare `declare(strict_types=1);` (unless the repository intentionally maintains a scalar-coercive legacy BC boundary).
@@ -26,3 +26,5 @@ Use this checklist when designing a new PHP library/module or reviewing a pull r
 - [ ] `catch` blocks target specific exceptions (`>= 60%`); `catch (\Throwable)` appears only at HTTP, CLI, dispatcher, transaction, or worker isolation boundaries and always logs, wraps, or re-throws internal `\Error`s.
 - [ ] `@` error suppression is absent outside legacy C-extension functions (`preg_match`, `unlink`), and every such call checks `=== false` and throws/handles explicitly.
 - [ ] Public APIs carry complete contracts (native types + generics/shapes/`@throws`/`@internal` where needed), pass static analysis cleanly, inject deterministic clock/time abstractions instead of `time()`/`sleep()`, and maintain strong test-to-source SLOC coverage (target `>= 0.8x`).
+
+`<skill-dir>` is the directory that contains this skill's `SKILL.md`.

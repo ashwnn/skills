@@ -240,6 +240,9 @@ function discoverFiles(targetPath, extraExcludes) {
   }
 
   walk(targetPath);
+  if (files.length === 0) {
+    throw new Error(`No frontend source files found under ${targetPath}; nothing was audited. Check the path and --exclude.`);
+  }
   files.sort((a, b) => a.rel.localeCompare(b.rel));
   return { rootDir: targetPath, files };
 }

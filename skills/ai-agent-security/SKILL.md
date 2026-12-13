@@ -1,12 +1,9 @@
 ---
 name: ai-agent-security
 description: Security engineering for LLM applications and autonomous agents - threat modeling agent systems, testing for direct and indirect prompt injection, tool/MCP poisoning, excessive agency, context and credential leakage, RAG and memory poisoning, and insecure output handling, plus the design controls that actually contain them. Use when reviewing, red-teaming, hardening, or designing an AI agent, chatbot, RAG pipeline, MCP integration, or LLM-backed service.
-version: 1.0.0
-tags:
-  - security
-  - ai
-  - agents
-  - review
+metadata:
+  version: "1.0.0"
+  tags: "security, ai, agents, review"
 ---
 
 # AI and Agent Security

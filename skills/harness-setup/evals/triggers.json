@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Set up my usual MCP servers on this new machine.",
+    "Connect context-mode and basic-memory to Codex and Claude Code.",
+    "My MCP server isn't showing up in Cursor. Help me troubleshoot.",
+    "Add a new MCP server to my default stack."
+  ],
+  "should_not_trigger": [
+    "Threat model our MCP server for tool poisoning.",
+    "Sync the skills from this repo into my Claude skills folder.",
+    "Write an MCP server that exposes our internal search API.",
+    "Set up the dev environment for this Node project."
+  ]
+}

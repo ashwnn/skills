@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Create a 30 second launch video for our product with HyperFrames.",
+    "Storyboard and render a vertical social clip from these screenshots.",
+    "Review this HyperFrames composition. The render differs between runs.",
+    "Build an animated data explainer and export it to MP4."
+  ],
+  "should_not_trigger": [
+    "Add a fade transition to this React modal.",
+    "Make a slide deck for the all-hands.",
+    "Trim this existing MP4 to the first ten seconds with ffmpeg.",
+    "Embed a YouTube video in our landing page."
+  ]
+}

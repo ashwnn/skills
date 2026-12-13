@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Build a landing page for our product. Don't make it look AI generated.",
+    "Review this UI diff for visual polish and accessibility.",
+    "Our settings page looks generic. Make it feel designed.",
+    "Audit this app's forms and layout for mobile quirks and layout shift."
+  ],
+  "should_not_trigger": [
+    "Fix the failing API test in the backend.",
+    "Add a spring animation to this drawer.",
+    "Create a slide deck for Friday's demo.",
+    "Write the Rust handler for this endpoint."
+  ]
+}

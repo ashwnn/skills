@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Review this Rust crate before I publish it.",
+    "Refactor this code to stop cloning everywhere.",
+    "Audit the unsafe blocks in this module.",
+    "Design the error types and public API for a new Rust library."
+  ],
+  "should_not_trigger": [
+    "Review this Go service.",
+    "Bump tokio to the latest major version.",
+    "Explain the borrow checker to me.",
+    "Write a Python script to parse this CSV."
+  ]
+}

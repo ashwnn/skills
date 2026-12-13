@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Review our AWS account for IAM privilege escalation and public exposure.",
+    "We're running an authorized pentest of a GCP project. Plan the methodology.",
+    "Can an SSRF in this app reach the instance metadata service and what would that expose?",
+    "Audit our Azure subscription's logging and tell me what an attacker could do unnoticed."
+  ],
+  "should_not_trigger": [
+    "Map attack paths in our on-prem Active Directory domain.",
+    "Write Terraform for a new S3 bucket and CloudFront distribution.",
+    "Reduce our monthly AWS bill.",
+    "Threat model our LLM agent's tool permissions."
+  ]
+}

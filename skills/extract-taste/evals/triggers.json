@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Capture the visual style of linear.app so we can build in it.",
+    "Here's a screenshot of an app I love. Extract its palette, type, and key components.",
+    "Build our pricing page in the style of this reference site.",
+    "Study this video's look and turn it into something I can design from."
+  ],
+  "should_not_trigger": [
+    "Review our landing page for accessibility issues.",
+    "Add a hover animation to this button.",
+    "Build a data table component with sorting.",
+    "Pick a color for this one error message."
+  ]
+}

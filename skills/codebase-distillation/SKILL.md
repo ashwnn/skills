@@ -1,15 +1,12 @@
 ---
 name: codebase-distillation
 description: Empirically analyze exemplary open-source or internal repositories (for a language, library, framework, or domain), extract quantitative metrics and timeless engineering principles, and package them into a validated Agent Skill with references, metrics, templates, and an automated audit script. Use when turning real-world codebases into reusable engineering guidance or coding skills.
-version: 1.0.0
-tags:
-  - meta
-  - skills
-  - code-analysis
-  - libraries
-  - architecture
-  - engineering-standards
+metadata:
+  version: "1.0.0"
+  tags: "meta, skills, code-analysis, libraries, architecture, engineering-standards"
 ---
+
+> `<skill-dir>` in the commands below is the directory that contains this `SKILL.md`. Run the script from there by path against the target project; do not copy it into the project.
 
 # Codebase Distillation
 
@@ -61,7 +58,7 @@ Numbers show *what* great codebases look like; reading code explains *why*.
 Structure the output to comply with the Agent Skills specification (`agentskills.io`) and repository validation rules (see [references/skill-packaging-spec.md](references/skill-packaging-spec.md)). You can bootstrap the folder with `scripts/scaffold-skill.mjs`:
 
 ```bash
-bun scripts/scaffold-skill.mjs --name <skill-slug> --kind <language|library|framework|domain> --out <skills-dir>
+bun <skill-dir>/scripts/scaffold-skill.mjs --name <skill-slug> --kind <language|library|framework|domain> --out <skills-dir>
 ```
 
 Standard layout:

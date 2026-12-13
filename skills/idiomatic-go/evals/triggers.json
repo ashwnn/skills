@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Review this Go PR. I'm worried about goroutine leaks.",
+    "Design the package layout for a new Go service.",
+    "Refactor this code so the interfaces are defined by the consumer.",
+    "Audit this Go repo against good practice."
+  ],
+  "should_not_trigger": [
+    "Review this Rust crate.",
+    "Write a Dockerfile for a Go binary.",
+    "Bump our Go dependencies.",
+    "Explain what a goroutine is."
+  ]
+}

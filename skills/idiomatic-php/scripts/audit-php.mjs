@@ -1339,6 +1339,9 @@ function runAudit(targetPath, opts) {
 
   const hints = loadComposerHints(absTarget);
   const { phpFiles, phptCount } = walkRepo(absTarget);
+  if (phpFiles.length === 0) {
+    throw new Error(`No .php files found under ${absTarget}; nothing was audited. Check the path and --exclude.`);
+  }
 
   const inventory = {
     totalPhpFiles: phpFiles.length,

@@ -31,7 +31,7 @@ Read real source files across all cloned repos to explain *why* these patterns w
 
 ### 3. Author the Skill (`<SKILLS_ROOT>/<SKILL_SLUG>/`)
 Follow the Agent Skills specification and `skills.config.json`:
-- `SKILL.md`: Valid frontmatter (`name: <SKILL_SLUG>`, `description`, `version: "1.0.0"`, `tags`), concise body (~4–9 KB, <= 32 KB) using progressive disclosure.
+- `SKILL.md`: Valid frontmatter (`name: <SKILL_SLUG>`, `description` with a "Use when ..." clause, `metadata.version: "1.0.0"`, `metadata.tags`), concise body (~4–9 KB, <= 32 KB) using progressive disclosure.
 - `references/`: 3 focused deep-dive `.md` files + `corpus-metrics.md` + machine-readable `metrics.json`.
 - `scripts/audit-<TARGET_SLUG>.mjs`: Zero-dependency Node/Bun ESM script auditing any repo against the empirical thresholds, with `--help` and `--json` support.
 - `templates/design-review-checklist.md`: Practical checklist for design/code reviews.

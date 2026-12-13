@@ -1,14 +1,12 @@
 ---
 name: idiomatic-php
-description: Design, implement, refactor, review, and quantitatively audit PHP codebases using timeless, version-agnostic OOP, type-safety, boundary-isolation, and testing principles distilled from PHPUnit, PHPStan, Symfony, and Laravel.
-version: 1.0.0
-tags:
-  - php
-  - architecture
-  - code-review
-  - static-analysis
-  - testing
+description: Design, implement, refactor, review, and quantitatively audit PHP codebases using timeless, version-agnostic OOP, type-safety, boundary-isolation, and testing principles distilled from PHPUnit, PHPStan, Symfony, and Laravel. Use when designing a PHP library or service, reviewing a PHP PR, tightening static-analysis levels, or auditing a PHP repository.
+metadata:
+  version: "1.0.0"
+  tags: "php, architecture, code-review, static-analysis, testing"
 ---
+
+> `<skill-dir>` in the commands below is the directory that contains this `SKILL.md`. Run the script from there by path against the target project; do not copy it into the project.
 
 # Idiomatic PHP Engineering
 
@@ -25,7 +23,7 @@ Apply enduring, version-agnostic PHP design discipline calibrated against four p
 ### A. Quantitative repository audit
 1. Run the zero-dependency auditor from the skill directory (works identically under `bun` and `node`):
    ```bash
-   bun scripts/audit-php.mjs <target-repo-path>
+   bun <skill-dir>/scripts/audit-php.mjs <target-repo-path>
    ```
    Pass `--json` for machine-readable metrics or `--strict` in CI to exit non-zero on `FLAG` findings.
 2. Inspect `[FLAG]` and `[WARN]` items first: dynamic hazards (`eval`, `extract`, `global`, backticks), `@` error-suppression density, catch-all density, long methods, oversized interfaces, PSR-4 mismatches, and missing public contracts or tests.

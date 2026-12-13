@@ -1,15 +1,12 @@
 ---
 name: frontend-motion-craft
-description: Design, implement, review, and audit frontend UI animations, micro-interactions, gestures, and choreographed product transitions using version-agnostic timing, custom easing, spring physics, compositor-only performance, spatial continuity, and reduced-motion accessibility heuristics.
-version: 1.0.0
-tags:
-  - frontend
-  - animation
-  - micro-interactions
-  - motion
-  - accessibility
-  - performance
+description: Design, implement, review, and audit frontend UI animations, micro-interactions, gestures, and choreographed product transitions using version-agnostic timing, custom easing, spring physics, compositor-only performance, spatial continuity, and reduced-motion accessibility heuristics. Use when adding or tuning transitions, hover/press feedback, drag gestures, page or layout animations, or when reviewing a UI that feels janky, slow, or lifeless.
+metadata:
+  version: "1.0.0"
+  tags: "frontend, animation, micro-interactions, motion, accessibility, performance"
 ---
+
+> `<skill-dir>` in the commands below is the directory that contains this `SKILL.md`. Run the script from there by path against the target project; do not copy it into the project.
 
 # Frontend Motion Craft
 
@@ -79,9 +76,9 @@ Choose duration and curve together by job. Never apply one uniform easing everyw
 
 1. **Run the static motion auditor** on any frontend codebase or file:
    ```sh
-   bun scripts/audit-motion.mjs /path/to/frontend-repo
+   bun <skill-dir>/scripts/audit-motion.mjs /path/to/frontend-repo
    ```
-   Also works with `node scripts/audit-motion.mjs`. Pass `--json` for machine-readable output, `--strict` to exit `1` on `[ERROR]`/`[WARN]` findings, `--exclude dir1,dir2`, or `--help`.
+   Also works with `node <skill-dir>/scripts/audit-motion.mjs`. Pass `--json` for machine-readable output, `--strict` to exit `1` on `[ERROR]`/`[WARN]` findings, `--exclude dir1,dir2`, or `--help`.
 2. **Review against the checklist** in [`templates/motion-review-checklist.md`](templates/motion-review-checklist.md) for qualitative feel, origin alignment, and frequency restraint.
 3. **Feel-check in slow motion and on hardware:** Inspect transitions at `2–5×` slower playback in browser DevTools (`10–25%` speed) to verify opacity/height synchronization and sub-pixel text stability, and test touch gestures on real mobile hardware.
 

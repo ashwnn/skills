@@ -1,13 +1,12 @@
 ---
 name: idiomatic-go
-description: Author, refactor, and review Go packages, interfaces, concurrency lifecycles, error handling, and tests using enduring principles empirically measured across Prometheus, NATS Server, Caddy, and HashiCorp Raft.
-version: 1.0.0
-tags:
-  - go
-  - architecture
-  - concurrency
-  - code-review
+description: Author, refactor, and review Go packages, interfaces, concurrency lifecycles, error handling, and tests using enduring principles empirically measured across Prometheus, NATS Server, Caddy, and HashiCorp Raft. Use when designing a Go module or service, reviewing a Go PR, debugging goroutine leaks or context misuse, or auditing a Go repository.
+metadata:
+  version: "1.0.0"
+  tags: "go, architecture, concurrency, code-review"
 ---
+
+> `<skill-dir>` in the commands below is the directory that contains this `SKILL.md`. Run the script from there by path against the target project; do not copy it into the project.
 
 # Idiomatic Go
 
@@ -35,7 +34,7 @@ Apply these version-agnostic engineering principles when designing, implementing
 
 1. **Measure baseline health** (when auditing or refactoring an existing repo):
    ```sh
-   node scripts/audit-go.mjs /path/to/go-repo
+   node <skill-dir>/scripts/audit-go.mjs /path/to/go-repo
    ```
    Pass `--json` for machine-readable output or `--exclude dir1,dir2` to skip additional folders. Inspect the flagged `WARN`/`REVIEW` checks, longest functions, and largest interfaces.
 2. **Evaluate package & interface seams**: Check `references/architecture-and-packages.md` before introducing new packages, interfaces, or third-party imports.

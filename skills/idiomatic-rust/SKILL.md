@@ -1,13 +1,12 @@
 ---
 name: idiomatic-rust
-description: Write, design, refactor, or review Rust crates and applications using empirically grounded ownership, type-system, modularity, concurrency, error-handling, and safety-encapsulation principles distilled from ripgrep, Tokio, Serde, and Hyper.
-version: 1.0.0
-tags:
-  - rust
-  - architecture
-  - code-review
-  - systems
+description: "Write, design, refactor, or review Rust crates and applications using empirically grounded ownership, type-system, modularity, concurrency, error-handling, and safety-encapsulation principles distilled from ripgrep, Tokio, Serde, and Hyper. Use when designing a crate or workspace, reviewing a Rust PR, untangling ownership or async boundaries, or auditing `unsafe`, `.unwrap()`, and public API surface."
+metadata:
+  version: "1.0.0"
+  tags: "rust, architecture, code-review, systems"
 ---
+
+> `<skill-dir>` in the commands below is the directory that contains this `SKILL.md`. Run the script from there by path against the target project; do not copy it into the project.
 
 # When to use
 
@@ -32,7 +31,7 @@ Apply these version-agnostic principles grounded in empirical analysis of **1,22
 1. **Clarify crate role**: Identify whether the target is a **library crate** (zero panics, SemVer-safe opaque errors, lean default features, strict `pub` docs) or an **application binary** (thin CLI/runtime wrapper adding contextual error reporting and graceful exit).
 2. **Audit structure & metrics** (for existing repos): Run the audit script to measure function sizes, trait sizes, `pub` docs, `pub(crate)` ratio, `.unwrap()`/`.clone()` density, and `// SAFETY:` coverage:
    ```bash
-   bun scripts/audit-rust.mjs /path/to/rust-repo
+   bun <skill-dir>/scripts/audit-rust.mjs /path/to/rust-repo
    ```
    Pass `--json` for structured metrics or `--strict` to fail on benchmark warnings.
 3. **Review or refactor against the checklist**: Walk through [`templates/design-review-checklist.md`](templates/design-review-checklist.md) and apply targeted fixes from the reference guides below.

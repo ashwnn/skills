@@ -3,7 +3,7 @@
 // Runs under either Bun (`bun run sync`) or Node.js (`node scripts/sync-skills.mjs`).
 //
 // Defaults to symlinks (junctions on Windows, no admin privileges required) and
-// excludes `required_zdr: true` skills unless `--zdr` is passed.
+// excludes `metadata.required_zdr: "true"` skills unless `--zdr` is passed.
 //
 // Cloud / ephemeral agent setup:
 //   1. Install deps with `bun install` (or `npm install` if Bun is unavailable).
@@ -26,7 +26,7 @@ import {
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { discoverSkillDirs, loadConfig, parseSkillFile } from "./lib/skill-loader.mjs";
+import { discoverSkillDirs, loadConfig, parseSkillFile, skillMeta } from "./lib/skill-loader.mjs";
 
 const MANIFEST_FILE = ".skills-sync-manifest.json";
 
@@ -91,7 +91,7 @@ export function syncSkills({
     return {
       name: dirName,
       dirPath,
-      requiredZdr: frontmatter.required_zdr === true,
+      requiredZdr: skillMeta(frontmatter).requiredZdr,
     };
   });
 
@@ -199,7 +199,7 @@ Options:
   --all                     Sync to all configured client targets.
   --copy                    Copy skill directories instead of symlinking (useful in sandboxes
                             where symlinks are not followed).
-  --zdr                     Include skills marked required_zdr: true (excluded by default;
+  --zdr                     Include skills marked metadata.required_zdr: "true" (excluded by default;
                             only pass in ZDR-cleared environments).
   --prune                   Remove previously synced skills that are no longer eligible.
   --dry-run                 Show what would change without modifying disk.

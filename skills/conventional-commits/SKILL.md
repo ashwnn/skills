@@ -1,6 +1,9 @@
 ---
 name: conventional-commits
-description: Use before every Git commit in any project, including implicit commits during implementation, fixes, releases, squash, amend, merge, or cherry-pick workflows. Also use when generating or validating commit messages. Enforce Conventional Commits 1.0.0, the required Git identity, and a focused check for unintended AI references or attribution.
+description: Use before every Git commit in any project, including implicit commits during implementation, fixes, releases, squash, amend, merge, or cherry-pick workflows. Also use when generating or validating commit messages. Enforce Conventional Commits 1.0.0, the resolved Git identity (personal default, overridable per repository), and a focused check for unintended AI references or attribution.
+metadata:
+  version: "1.1.0"
+  tags: "git, commits, workflow"
 ---
 
 # Conventional Commits
@@ -47,12 +50,21 @@ fix(auth)!: reject unsigned session tokens
 BREAKING CHANGE: clients must obtain signed session tokens.
 ```
 
-## Mandatory commit identity
+## Commit identity
 
-Every authorized commit must use `ashwnn <69374625+ashwnn@users.noreply.github.com>` for both author and committer. Override inherited identity and Git configuration per command, without changing persistent config. For a normal commit, pass the validated message as a quoted argument:
+Resolve the identity once per repository, in this order, and use the first that applies:
+
+1. An identity the user names in the current request.
+2. An identity the repository requires: stated in `AGENTS.md`, `CONTRIBUTING.md`, or similar instructions, or set deliberately in repository-local config (`git config --local user.name` and `git config --local user.email` both non-empty).
+3. The default: `ashwnn <69374625+ashwnn@users.noreply.github.com>`.
+
+Global or system Git config and inherited `GIT_AUTHOR_*`/`GIT_COMMITTER_*` variables do not count as a repository requirement; agent sandboxes set them to tool identities. If sources 1 and 2 disagree, or a repository policy (signed commits tied to another address, a CLA, an organization email rule) conflicts with the default, stop and ask instead of guessing.
+
+Use the resolved identity for both author and committer. Override inherited identity per command, without changing persistent config. For a normal commit, pass the validated message as a quoted argument:
 
 ```sh
 (
+  # Defaults shown; substitute the resolved identity when step 1 or 2 applied.
   export GIT_AUTHOR_NAME='ashwnn'
   export GIT_AUTHOR_EMAIL='69374625+ashwnn@users.noreply.github.com'
   export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME"
@@ -62,9 +74,9 @@ Every authorized commit must use `ashwnn <69374625+ashwnn@users.noreply.github.c
 )
 ```
 
-Use equivalent overrides in other shells or Git APIs. Use a message file (`-F`) when appropriate; never interpolate untrusted text into executable shell source. Do not bypass hooks or signing. If a merge, cherry-pick, amendment, automated workflow, or repository policy cannot enforce this identity, or requires preserving another author's attribution, stop and report the conflict instead of silently rewriting authorship or using another identity.
+Use equivalent overrides in other shells or Git APIs. Use a message file (`-F`) when appropriate; never interpolate untrusted text into executable shell source. Do not bypass hooks or signing. If a merge, cherry-pick, amendment, or automated workflow cannot apply the resolved identity, or requires preserving another author's attribution, stop and report the conflict instead of silently rewriting authorship.
 
-After every commit, run `git show -s --format='%an%n%ae%n%cn%n%ce' HEAD` and require the exact four lines:
+After every commit, run `git show -s --format='%an%n%ae%n%cn%n%ce' HEAD` and require the four lines to equal the resolved name and email, twice (author, then committer). For the default identity:
 
 ```text
 ashwnn

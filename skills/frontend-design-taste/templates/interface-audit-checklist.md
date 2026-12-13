@@ -26,4 +26,6 @@ Use this checklist before finalizing a new frontend page/component or when revie
 - [ ] **Mobile & URL state**: Touch targets `>= 44×44px` (`>= 24×24px` pointer); hover rules gated in `@media (hover: hover) and (pointer: fine)`; heroes use `100svh`, app shells use `100dvh`; overlays set `overscroll-behavior: contain` and `env(safe-area-inset-*)`; zoom is never disabled; tabs/filters sync to URL params; `target="_blank"` includes `rel="noopener noreferrer"`.
 
 ## 5. Automated Audit
-- [ ] Run `bun scripts/audit-web-ui.mjs <target>` (or `node scripts/audit-web-ui.mjs <target>`) and resolve all `[ERR]` and `[WARN]` findings.
+- [ ] Run `bun <skill-dir>/scripts/audit-web-ui.mjs <target>` (or `node <skill-dir>/scripts/audit-web-ui.mjs <target>`) and resolve all `[ERR]` and `[WARN]` findings.
+
+`<skill-dir>` is the directory that contains this skill's `SKILL.md`.

@@ -1,12 +1,9 @@
 ---
 name: dfir
 description: Digital forensics and incident response - volatile-order evidence acquisition, chain of custody, hypothesis-driven analysis and timeline reconstruction, containment and credential rotation, ransomware and cloud-incident handling, and incident reporting. Use when responding to a suspected compromise, acquiring and analyzing host, memory, network, or cloud evidence, or building the IR plan and post-incident review.
-version: 1.0.0
-tags:
-  - security
-  - forensics
-  - incident-response
-  - defensive
+metadata:
+  version: "1.0.0"
+  tags: "security, forensics, incident-response, defensive"
 ---
 
 # Digital Forensics and Incident Response

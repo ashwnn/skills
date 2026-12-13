@@ -1,15 +1,12 @@
 ---
 name: frontend-ui-components
-description: Design, build, refactor, review, and audit accessible React and Tailwind CSS UI components and design systems using copy-owned architecture, headless primitives, semantic CSS tokens, compound composition, and empirical baselines distilled from Untitled UI React and shadcn/ui.
-version: 1.0.0
-tags:
-  - frontend
-  - ui-components
-  - design-system
-  - accessibility
-  - react
-  - tailwind
+description: Design, build, refactor, review, and audit accessible React and Tailwind CSS UI components and design systems using copy-owned architecture, headless primitives, semantic CSS tokens, compound composition, and empirical baselines distilled from Untitled UI React and shadcn/ui. Use when creating or refactoring a component or component library, wiring Radix/Base UI/React Aria primitives, setting up design tokens, or reviewing a component PR.
+metadata:
+  version: "1.0.0"
+  tags: "frontend, ui-components, design-system, accessibility, react, tailwind"
 ---
+
+> `<skill-dir>` in the commands below is the directory that contains this `SKILL.md`. Run the script from there by path against the target project; do not copy it into the project.
 
 # Frontend UI & Component Architecture
 
@@ -36,9 +33,9 @@ Build maintainable, accessible, copy-owned React UI components and design system
 
 1. **Run a baseline audit** on any component directory:
    ```sh
-   bun scripts/audit-ui-components.mjs path/to/components
+   bun <skill-dir>/scripts/audit-ui-components.mjs path/to/components
    ```
-   Also works with `node scripts/audit-ui-components.mjs`. Pass `--json` for structured output, `--strict` to exit non-zero on `[WARN]` findings, or `--exclude dir1,dir2` to skip generated/demo/vendor folders.
+   Also works with `node <skill-dir>/scripts/audit-ui-components.mjs`. Pass `--json` for structured output, `--strict` to exit non-zero on `[WARN]` findings, or `--exclude dir1,dir2` to skip generated/demo/vendor folders.
 2. **Inspect token and primitive boundaries**: Verify `:root` and `.dark` CSS custom properties cover canvas, surface, border, brand, destructive, and focus-ring roles, and confirm complex widgets (`Dialog`, `Select`, `Tabs`, `Tooltip`, `Dropdown`) wrap headless primitives rather than hand-rolled ARIA.
 3. **Review components against the checklist**: Walk through [`templates/component-review-checklist.md`](templates/component-review-checklist.md) and consult the focused guides below for implementation patterns.
 

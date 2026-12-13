@@ -1,17 +1,11 @@
 ---
 name: extract-taste
 description: Turn any visual reference (a website, image, video, or app) into a live HTML canvas of its taste in real code—palette, fonts, type scale, signature moment, and key elements—for an agent to build from. Use when asked to extract, capture, or study a style, to build "in the style of" something, or when building with an existing canvas in taste/.
-version: 1.0.0
 license: MIT
-tags:
-  - frontend
-  - design
-  - taste
-  - ui
-  - visual-craft
-  - css
 metadata:
-  source: ibelick/skills
+  version: "1.0.0"
+  tags: "frontend, design, taste, ui, visual-craft, css"
+  source: "ibelick/skills"
 ---
 
 # Extract Taste

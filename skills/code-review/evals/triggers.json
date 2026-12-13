@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Review this PR before I merge it.",
+    "Here's my diff against main. Anything wrong with it?",
+    "Do a self-review of the changes on this branch before I open the pull request.",
+    "Another reviewer approved this. Give me a second opinion on the concurrency handling."
+  ],
+  "should_not_trigger": [
+    "Write a function that parses ISO 8601 durations.",
+    "Review this migration for locking problems on our 200M row table.",
+    "Explain how this module works.",
+    "Write the commit message for these staged changes."
+  ]
+}

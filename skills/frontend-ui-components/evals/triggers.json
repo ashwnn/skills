@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Build a reusable Dialog component on top of Base UI with Tailwind.",
+    "Set up design tokens and theming for our React component library.",
+    "Review this Button component PR for API design and accessibility.",
+    "Refactor our Select into a compound component."
+  ],
+  "should_not_trigger": [
+    "Design the hero section of our marketing page.",
+    "Add a staggered entrance animation to this list.",
+    "Write a Go HTTP handler.",
+    "Extract the style of this website into a canvas."
+  ]
+}

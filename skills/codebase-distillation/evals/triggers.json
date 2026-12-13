@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Analyze these four well-regarded Kotlin repos and turn what you learn into a skill.",
+    "Extract measurable engineering conventions from our best internal services and package them as a skill with an audit script.",
+    "I want an idiomatic-swift skill built from real open-source codebases.",
+    "Distill the patterns in the Django and Flask source into reusable guidance with metrics."
+  ],
+  "should_not_trigger": [
+    "Summarize what this repository does.",
+    "Review this Rust crate for idiomatic style.",
+    "Extract the visual style of this website into a canvas.",
+    "Refactor this file to be shorter."
+  ]
+}

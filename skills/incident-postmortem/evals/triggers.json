@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Write the postmortem for yesterday's checkout outage. Here's the Slack export and alert history.",
+    "Turn these logs and deploy records into an incident timeline.",
+    "Review my draft postmortem and tell me what's missing.",
+    "We had a data corruption incident last week and need an RCA document."
+  ],
+  "should_not_trigger": [
+    "We're being attacked right now. Help me contain it and preserve evidence.",
+    "Production is down. Help me debug.",
+    "Set up alerting for our API error rate.",
+    "Write release notes for version 3.2."
+  ]
+}

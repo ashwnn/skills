@@ -1,13 +1,9 @@
 ---
 name: active-directory-security
 description: Active Directory and hybrid identity security - environment mapping, attack-path analysis from a low-privileged principal to Tier 0, Kerberos and delegation abuse classes, AD CS, credential-access paths, and the detections and hardening that break each one. Use for authorized AD assessments, BloodHound-style path reviews, domain hardening, or investigating suspicious directory activity.
-version: 1.0.0
-tags:
-  - security
-  - active-directory
-  - windows
-  - offensive
-  - defensive
+metadata:
+  version: "1.0.0"
+  tags: "security, active-directory, windows, offensive, defensive"
 ---
 
 # Active Directory Security

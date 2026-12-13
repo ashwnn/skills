@@ -24,7 +24,7 @@ Use this checklist before animating (Phases 1–2) and before running the final 
 - [ ] **Timeline registered last:** `window.__timelines[id] = tl;` runs *after* `document.fonts.ready` / DOM setup completes.
 - [ ] **Media & fonts clean:** Every `<audio>` has a unique `id`; every timed `<video>` has `muted` or `data-has-audio="true"`; no `play()`/`pause()`/`.currentTime =` calls on `<video>`/`<audio>`; no `crossorigin`; custom fonts use `@font-face` to `assets/fonts/*.woff2`; asset paths stay inside project root (`assets/...`).
 - [ ] **Captions (if present):** Hosted on one `data-track-kind="captions"` container, inline `TRANSCRIPT`, `position: absolute`, `overflow: visible`, `fitTextFontSize` adjusted for emphasis `scale`, and `tl.set(group, { opacity: 0, visibility: "hidden" }, end)` kill.
-- [ ] **Automated script audit clean:** `bun scripts/audit-hyperframes.mjs .` reports `0` errors.
+- [ ] **Automated script audit clean:** `bun <skill-dir>/scripts/audit-hyperframes.mjs .` reports `0` errors.
 
 ## Phase 4: Browser Gate, Visual Review & Render
 - [ ] **`npx hyperframes check --json --snapshots` passes:** `ok: true`, `browserSkipped: false`, `0` contrast failures, `0` layout errors, `0` `*.motion.json` failures.
@@ -32,3 +32,5 @@ Use this checklist before animating (Phases 1–2) and before running the final 
 - [ ] **Safe zones verified:** Content inside 90% action-safe / 80% title-safe; vertical 9:16 key elements inside `y: 288..1248, x: 120..888` (narrowing right to `780` below `y=840`).
 - [ ] **Review sheets inspected:** Checked `npx hyperframes snapshot --review` (`review-beats.jpg`, `review-seam-NN.jpg`, `review-phone.jpg`) and `snapshot --at T,0,T` seek-determinism match.
 - [ ] **Rendered output verified:** `npx hyperframes render --quality delivery -o final.mp4` -> `ffprobe` confirms expected `W x H`, `fps`, `data-duration`, and `npx hyperframes audio final.mp4 --json` confirms sound presence & loudness.
+
+`<skill-dir>` is the directory that contains this skill's `SKILL.md`.

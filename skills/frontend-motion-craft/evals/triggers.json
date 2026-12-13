@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "This modal feels abrupt. Add a proper enter and exit transition.",
+    "Review the animations in this PR. Some feel janky on mobile.",
+    "Add drag-to-dismiss to this bottom sheet with spring physics.",
+    "Make our page transitions feel continuous, and respect reduced motion."
+  ],
+  "should_not_trigger": [
+    "Choose a typeface and color palette for our dashboard.",
+    "Render a 30 second launch video to MP4.",
+    "Build an accessible combobox component.",
+    "Fix the layout shift when images load."
+  ]
+}

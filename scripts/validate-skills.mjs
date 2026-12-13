@@ -3,7 +3,8 @@
 // Runs under either Bun (`bun run validate`) or Node.js (`node scripts/validate-skills.mjs`).
 // Exits non-zero (and prints every error found) on any violation. See AGENTS.md for authoring rules.
 import { readFileSync, existsSync } from "node:fs";
-import { extname, join, resolve } from "node:path";
+import { spawnSync } from "node:child_process";
+import { dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   loadConfig,
@@ -11,7 +12,54 @@ import {
   discoverSkillDirs,
   listSkillFiles,
   fileSize,
+  skillMeta,
 } from "./lib/skill-loader.mjs";
+
+/** Parse a script without running it. Returns an error summary, or null if it parses. */
+function syntaxError(path) {
+  if (typeof Bun !== "undefined") {
+    try {
+      new Bun.Transpiler({ loader: "js" }).transformSync(readFileSync(path, "utf8"));
+      return null;
+    } catch (e) {
+      return String(e?.message ?? e).split("\n")[0];
+    }
+  }
+  const check = spawnSync(process.execPath, ["--check", path], { encoding: "utf8" });
+  if (check.status === 0) return null;
+  return (check.stderr || "").trim().split("\n").slice(0, 4).join(" ");
+}
+
+function validateTriggerEvals(dirPath, dirName, config, err) {
+  const rel = `skills/${dirName}/evals/triggers.json`;
+  const path = join(dirPath, "evals", "triggers.json");
+  if (!existsSync(path)) {
+    err(`${rel}: missing trigger evals (should_trigger / should_not_trigger prompt lists)`);
+    return;
+  }
+  let data;
+  try {
+    data = JSON.parse(readFileSync(path, "utf8"));
+  } catch (e) {
+    err(`${rel}: invalid JSON: ${e.message}`);
+    return;
+  }
+  const seen = new Set();
+  for (const key of ["should_trigger", "should_not_trigger"]) {
+    const list = data?.[key];
+    if (!Array.isArray(list) || list.some((p) => typeof p !== "string" || p.trim() === "")) {
+      err(`${rel}: "${key}" must be an array of non-empty strings`);
+      continue;
+    }
+    if (list.length < config.min_trigger_evals) {
+      err(`${rel}: "${key}" needs at least ${config.min_trigger_evals} prompts, has ${list.length}`);
+    }
+    for (const prompt of list) {
+      if (seen.has(prompt)) err(`${rel}: duplicate prompt ${JSON.stringify(prompt)}`);
+      seen.add(prompt);
+    }
+  }
+}
 
 export function validateSkills(repoRoot = process.cwd()) {
   const config = loadConfig(repoRoot);
@@ -72,33 +120,45 @@ export function validateSkills(repoRoot = process.cwd()) {
       }
     }
 
-    if (frontmatter.version !== undefined) {
-      if (typeof frontmatter.version !== "string" || !semverPattern.test(frontmatter.version)) {
-        err(`${relSkillMdPath}: version must match ${config.semver_pattern}, got ${JSON.stringify(frontmatter.version)}`);
+    const meta = frontmatter.metadata;
+    if (meta !== undefined && (typeof meta !== "object" || meta === null || Array.isArray(meta))) {
+      err(`${relSkillMdPath}: "metadata" must be a mapping`);
+    } else if (meta !== undefined) {
+      for (const [key, value] of Object.entries(meta)) {
+        if (typeof value !== "string") {
+          err(`${relSkillMdPath}: metadata.${key} must be a string (quote it), got ${JSON.stringify(value)}`);
+        }
+      }
+      if (typeof meta.version === "string" && !semverPattern.test(meta.version)) {
+        err(`${relSkillMdPath}: metadata.version must match ${config.semver_pattern}, got ${JSON.stringify(meta.version)}`);
+      }
+      if (typeof meta.required_zdr === "string" && !["true", "false"].includes(meta.required_zdr)) {
+        err(`${relSkillMdPath}: metadata.required_zdr must be "true" or "false"`);
+      }
+      const tagPattern = new RegExp(config.allowed_tags_pattern);
+      for (const tag of skillMeta(frontmatter).tags) {
+        if (!tagPattern.test(tag)) err(`${relSkillMdPath}: metadata.tags entry ${JSON.stringify(tag)} must be kebab-case`);
       }
     }
 
-    if (frontmatter.tags !== undefined) {
-      if (!Array.isArray(frontmatter.tags) || frontmatter.tags.some((v) => typeof v !== "string")) {
-        err(`${relSkillMdPath}: "tags" must be an array of strings`);
-      }
-    }
-
-    if (frontmatter.required_zdr !== undefined && typeof frontmatter.required_zdr !== "boolean") {
-      err(`${relSkillMdPath}: "required_zdr" must be a boolean`);
-    }
-
-    for (const field of ["license", "compatibility"]) {
+    for (const field of ["license", "compatibility", "allowed-tools"]) {
       if (frontmatter[field] !== undefined && typeof frontmatter[field] !== "string") {
         err(`${relSkillMdPath}: "${field}" must be a string`);
       }
     }
 
-    if (
-      frontmatter.metadata !== undefined &&
-      (typeof frontmatter.metadata !== "object" || frontmatter.metadata === null || Array.isArray(frontmatter.metadata))
-    ) {
-      err(`${relSkillMdPath}: "metadata" must be a mapping`);
+    if (typeof frontmatter.name === "string" && frontmatter.name.length > config.max_name_length) {
+      err(`${relSkillMdPath}: name exceeds ${config.max_name_length} characters`);
+    }
+
+    if (typeof frontmatter.description === "string") {
+      const description = frontmatter.description;
+      if (description.length > config.max_description_length) {
+        err(`${relSkillMdPath}: description is ${description.length} characters, exceeds ${config.max_description_length}`);
+      }
+      if (!new RegExp(config.description_trigger_pattern).test(description)) {
+        err(`${relSkillMdPath}: description must say when to use the skill (e.g. "Use when ...")`);
+      }
     }
 
     if (Buffer.byteLength(body, "utf8") > config.max_primary_body_bytes) {
@@ -116,6 +176,27 @@ export function validateSkills(repoRoot = process.cwd()) {
     if (onDiskFiles.length > config.max_files_per_skill) {
       err(`skills/${dirName}: has ${onDiskFiles.length} supporting files, exceeds max_files_per_skill (${config.max_files_per_skill})`);
     }
+
+    for (const rel of ["SKILL.md", ...onDiskFiles.filter((f) => f.endsWith(".md"))]) {
+      const text = readFileSync(join(dirPath, rel), "utf8").replace(/```[\s\S]*?```/g, "");
+      for (const [, target] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
+        if (/^([a-z][a-z0-9+.-]*:|#|\/|<)/i.test(target)) continue;
+        const clean = target.split("#")[0].split("?")[0];
+        if (!clean) continue;
+        const resolved = resolve(dirname(join(dirPath, rel)), decodeURIComponent(clean));
+        if (!resolved.startsWith(dirPath + sep) || !existsSync(resolved)) {
+          err(`skills/${dirName}/${rel}: broken relative link "${target}"`);
+        }
+      }
+    }
+
+    for (const rel of onDiskFiles) {
+      if (!rel.startsWith(config.script_dir_prefix) || ![".js", ".mjs"].includes(extname(rel))) continue;
+      const problem = syntaxError(join(dirPath, rel));
+      if (problem) err(`skills/${dirName}/${rel}: does not parse: ${problem}`);
+    }
+
+    validateTriggerEvals(dirPath, dirName, config, err);
 
     for (const rel of onDiskFiles) {
       const abs = join(dirPath, rel);

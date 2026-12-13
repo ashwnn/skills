@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Review this Liquibase changeset that adds a NOT NULL column to our 80M row clients table.",
+    "Is it safe to run CREATE INDEX on a busy Postgres table in production?",
+    "Plan how to rename a column without downtime.",
+    "I need to backfill a new column for every existing row. How do I do that safely?"
+  ],
+  "should_not_trigger": [
+    "Write a SQL query that returns the top 10 customers by revenue.",
+    "Design the schema for a new blog application.",
+    "This query is slow, help me optimize it.",
+    "Upgrade our Postgres client library to the latest major version."
+  ]
+}

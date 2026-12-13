@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "Here's the OpenAPI spec for our new billing endpoints. Review it before we publish.",
+    "Is renaming this response field from user_id to userId a breaking change?",
+    "I'm designing the function schemas our agent will call. Can you critique them?",
+    "Design the pagination and error format for our public REST API."
+  ],
+  "should_not_trigger": [
+    "Implement the handler for POST /invoices.",
+    "Review this PR that refactors our internal date utilities.",
+    "Our API is returning 500s in production, help me debug.",
+    "Write TypeScript types for this JSON blob."
+  ]
+}

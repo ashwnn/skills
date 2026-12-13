@@ -29,4 +29,6 @@ Run through this checklist after generating or editing any HTML presentation and
 - [ ] **Single-file runnable via `file://`**: All CSS and JS are inlined (no external unpinned CDN scripts/stylesheets); keyboard (`←/→`, `Space`, `Home/End`, `F`, `S`, `N`, `O`, `E`), touch swipe, and `#/N` hash navigation work cleanly offline.
 - [ ] **Inline edit & save verified**: Pressing `E` (or using the `400ms` grace hover toggle) edits text cleanly and downloading saves clean HTML stripped of `contenteditable` artifacts.
 - [ ] **Print-to-PDF verified**: `@page { size: 1920px 1080px; margin: 0; }` + `@media print` renders exactly one full-bleed slide per PDF page with controls hidden and fragments visible.
-- [ ] **Static audit clean**: `node scripts/audit-deck.mjs <deck.html> --strict` exits `0` with zero errors or warnings.
+- [ ] **Static audit clean**: `node <skill-dir>/scripts/audit-deck.mjs <deck.html> --strict` exits `0` with zero errors or warnings.
+
+`<skill-dir>` is the directory that contains this skill's `SKILL.md`.

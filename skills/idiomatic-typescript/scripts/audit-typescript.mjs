@@ -1079,6 +1079,9 @@ export function auditRepo(targetDir, targets, extraExcludes = []) {
     }
   }
   walk(targetDir);
+  if (files.length === 0) {
+    throw new Error(`No TypeScript files found under ${targetDir}; nothing was audited. Check the path and --exclude.`);
+  }
 
   const fileCounts = {};
   const prod = [], test = [], typeTest = [];

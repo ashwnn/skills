@@ -1,0 +1,14 @@
+{
+  "should_trigger": [
+    "We have authorization to assess our client's AD forest. Map attack paths from a standard domain user to Domain Admin.",
+    "Review these BloodHound results and tell me which edges to break first.",
+    "How do I harden our domain against Kerberoasting and unconstrained delegation abuse?",
+    "Our AD CS templates might be vulnerable to ESC1. Help me check and fix them."
+  ],
+  "should_not_trigger": [
+    "Audit our AWS IAM roles for privilege escalation paths.",
+    "Add Microsoft Entra ID single sign-on to our React app.",
+    "We think a workstation is compromised. Help me acquire memory and build a timeline.",
+    "Write a PowerShell script that renames files in a folder."
+  ]
+}

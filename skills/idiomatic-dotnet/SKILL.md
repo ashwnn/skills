@@ -1,14 +1,12 @@
 ---
 name: idiomatic-dotnet
-description: Design, implement, refactor, review, and quantitatively audit .NET and C# codebases using enduring CLR principles and empirical benchmarks extracted from NodaTime, Serilog, Polly, and StackExchange.Redis. Use when designing .NET libraries/services, reviewing C# PRs, diagnosing async/allocation/API issues, or running automated codebase health audits.
-version: 1.0.0
-tags:
-  - dotnet
-  - csharp
-  - architecture
-  - code-review
-  - performance
+description: "Design, implement, refactor, review, and quantitatively audit .NET and C# codebases using enduring CLR principles and empirical benchmarks extracted from NodaTime, Serilog, Polly, and StackExchange.Redis. Use when designing .NET libraries/services, reviewing C# PRs, diagnosing async/allocation/API issues, or running automated codebase health audits."
+metadata:
+  version: "1.0.0"
+  tags: "dotnet, csharp, architecture, code-review, performance"
 ---
+
+> `<skill-dir>` in the commands below is the directory that contains this `SKILL.md`. Run the script from there by path against the target project; do not copy it into the project.
 
 # Idiomatic .NET Engineering
 
@@ -24,7 +22,7 @@ Apply timeless, version-agnostic C# and CLR design discipline calibrated against
 
 ### A. Quantitative repository audit
 1. Run the zero-dependency auditor from the skill directory:
-   - `bun scripts/audit-dotnet.mjs <target-repo-path>` (or `node scripts/audit-dotnet.mjs <target-repo-path>`, add `--json` for machine output or `--strict` in CI).
+   - `bun <skill-dir>/scripts/audit-dotnet.mjs <target-repo-path>` (or `node <skill-dir>/scripts/audit-dotnet.mjs <target-repo-path>`, add `--json` for machine output or `--strict` in CI).
 2. Review `[FLAG]` and `[WARN]` findings first: inspect `async void` occurrences, unguarded sync-over-async locations, method/interface outliers, missing public XML docs, and test-to-source SLOC ratio.
 3. Interpret `catch (Exception)` and sync-bridge hits by architectural layer: pure domain code should be near `0/1k SLOC`, whereas transport, resilience, and logging boundaries legitimately isolate failures when they log, wrap, or fault cleanly.
 

@@ -50,12 +50,12 @@ function buildFiles(name, kind) {
       content: `---
 name: ${name}
 description: Evidence-backed, version-agnostic engineering guidance for ${title} (${kind}), distilled from exemplary production repositories with empirical metrics and an automated audit script. Use when writing, reviewing, or refactoring ${title} code.
-version: 1.0.0
-tags:
-  - ${kind}
-  - ${name}
-  - engineering-standards
+metadata:
+  version: "1.0.0"
+  tags: "${kind}, ${name}, engineering-standards"
 ---
+
+> \`<skill-dir>\` in the commands below is the directory that contains this \`SKILL.md\`. Run the script from there by path against the target project; do not copy it into the project.
 
 # ${title}
 
@@ -84,7 +84,7 @@ Version-agnostic engineering practices distilled from exemplary ${kind} reposito
 Run the automated auditor:
 
 \`\`\`bash
-bun scripts/audit-${name}.mjs /path/to/repo --json
+bun <skill-dir>/scripts/audit-${name}.mjs /path/to/repo --json
 \`\`\`
 
 ## References & Templates
@@ -149,6 +149,26 @@ if (asJson) {
   console.log(\`[${name}] Target: \${target} (implement language/library-specific collectors)\`);
 }
 `,
+    },
+    {
+      rel: "evals/triggers.json",
+      content:
+        JSON.stringify(
+          {
+            should_trigger: [
+              `Review this ${title} pull request.`,
+              `Design the structure of a new ${title} project.`,
+              `Audit this ${title} codebase against good practice.`,
+            ],
+            should_not_trigger: [
+              `Upgrade ${title} to the latest major version.`,
+              `Explain what ${title} is.`,
+              "Write a commit message for these changes.",
+            ],
+          },
+          null,
+          2
+        ) + "\n",
     },
     {
       rel: "templates/design-review-checklist.md",
