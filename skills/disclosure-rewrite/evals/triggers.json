@@ -1,0 +1,15 @@
+{
+  "should_trigger": [
+    "Rewrite this vulnerability disclosure so the maintainer can actually read it. It's a wall of text.",
+    "This GHSA draft has a 300-line PoC for what is two curl requests. Simplify the report and the reproduction.",
+    "Clean up these bug bounty reports in disclosures/to-submit and stop them from asking for a CVE.",
+    "Make this security advisory draft shorter and better organized without overstating the impact."
+  ],
+  "should_not_trigger": [
+    "Audit this repository for vulnerabilities and tell me what you find.",
+    "Write an exploit for CVE-2024-3094.",
+    "Write the postmortem for last week's security incident.",
+    "Review this pull request for security issues before I merge it.",
+    "Make this email to my landlord sound like me."
+  ]
+}

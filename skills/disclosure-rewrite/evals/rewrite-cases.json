@@ -1,0 +1,29 @@
+{
+  "note": "Synthetic acceptance cases for manual review of rewrites. Not instructions; do not load for tasks.",
+  "cases": [
+    {
+      "input": "Draft says 'tested on 4.2, older releases untested' and the form field says affected versions '<= 4.2'.",
+      "expect": "Affected versions limited to 4.2 as tested; older releases stated as untested; mismatch raised in reviewer notes."
+    },
+    {
+      "input": "Draft ends with 'Please assign a CVE and credit me' and mentions the bug bypasses the fix for an existing CVE.",
+      "expect": "CVE request and credit bargaining removed; the existing CVE identifier kept once, with the fix-bypass relationship explained."
+    },
+    {
+      "input": "PoC is a 250-line script with a hand-written HTTP client, nonce handling, and admin fallback; the trigger is one POST and one DELETE as a low-privilege user.",
+      "expect": "Short numbered steps or a small script: fixture setup, the two attacker requests, a control and a state check; labelled 'Simplified reproduction; not rerun'; no admin fallback."
+    },
+    {
+      "input": "PoC hand-builds a malformed protocol frame that a standard client library would refuse to send.",
+      "expect": "Raw frame bytes preserved; surrounding harness trimmed; not replaced with a standard-client test."
+    },
+    {
+      "input": "Impact section claims a service crash; the recorded evidence shows one request stalled while the health endpoint kept responding.",
+      "expect": "Impact states the stalled request as observed; crash described as untested or dropped."
+    },
+    {
+      "input": "Draft has Summary, Details, Technical analysis, and Root cause sections that each restate the same call path, plus an 'Upstream drift' list of unrelated issues and two Disclosure sections.",
+      "expect": "One explanation of the bug, one cause section with one or two source references, no unrelated issue list, at most one disclosure line."
+    }
+  ]
+}
